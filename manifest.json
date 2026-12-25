@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "name": "YAMS (Yet Another Minimal Startpage)",
+  "version": "1.0",
+  "description": "A quiet start page with a clock, your links and keyboard shortcuts.",
+  "permissions": ["storage"],
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "chrome_settings_overrides": { "homepage": "index.html" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yams@radwire",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

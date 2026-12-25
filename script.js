@@ -1,0 +1,418 @@
+const L = (name, url, key) => ({ name, url, key });
+const DEFAULTS = {
+  version: 1,
+  general: {
+    showBrand: true,
+    brandText: "",
+    image: "",
+    bg: "#0e0e0e",
+    instant: false,
+    showKeys: true,
+  },
+  clock: { color: "#e6e6e6", font: "", zone: "", hour12: false, date: false },
+  groupStyle: { color: "#e6e6e6", font: "" },
+  linkStyle: { color: "#a0a0a0", font: "" },
+  groups: [
+    {
+      name: "Social",
+      links: [
+        L("Bluesky", "https://bsky.app", "b"),
+        L("Reddit", "https://reddit.com", "r"),
+        L("YouTube", "https://youtube.com", "y"),
+      ],
+    },
+    {
+      name: "Dev",
+      links: [
+        L("nixpkgs", "https://search.nixos.org", "n"),
+        L("Arch Wiki", "https://wiki.archlinux.org", "a"),
+        L("GitHub", "https://github.com", "g"),
+      ],
+    },
+    {
+      name: "Read",
+      links: [
+        L("Wikipedia", "https://wikipedia.org", "w"),
+        L("Hacker News", "https://news.ycombinator.com", "h"),
+        L("Lobsters", "https://lobste.rs", "l"),
+      ],
+    },
+  ],
+};
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+};
+let S;
+
+// accept only known shapes, so a bad import can't break the page
+function clean(data) {
+  const out = structuredClone(DEFAULTS);
+  for (const part of ["general", "clock", "groupStyle", "linkStyle"])
+    for (const k in out[part])
+      if (typeof data?.[part]?.[k] === typeof out[part][k])
+        out[part][k] = data[part][k];
+  if (Array.isArray(data?.groups))
+    out.groups = data.groups.map((g) => ({
+      name: String(g?.name ?? ""),
+      links: (Array.isArray(g?.links) ? g.links : []).map((l) =>
+        L(
+          String(l?.name ?? ""),
+          String(l?.url ?? ""),
+          String(l?.key ?? "")
+            .toLowerCase()
+            .slice(0, 3),
+        ),
+      ),
+    }));
+  if (!out.general.image.startsWith("data:image/")) out.general.image = "";
+  return out;
+}
+
+const href = (url) => {
+  try {
+    const u = new URL(url.includes("://") ? url : "https://" + url);
+    return /^https?:$/.test(u.protocol) ? u.href : "";
+  } catch {
+    return "";
+  }
+};
+const font = (name) =>
+  !name
+    ? "JBM, monospace"
+    : /^(monospace|serif|sans-serif)$/.test(name)
+      ? name
+      : `"${name.replace(/["\\]/g, "")}", JBM, monospace`;
+const style = (e, s) => {
+  e.style.color = s.color;
+  e.style.fontFamily = font(s.font);
+  return e;
+};
+
+function tick() {
+  const c = S.clock,
+    now = new Date();
+  const fmt = (o) => {
+    try {
+      return new Intl.DateTimeFormat([], {
+        ...o,
+        timeZone: c.zone || undefined,
+      }).format(now);
+    } catch {
+      return new Intl.DateTimeFormat([], o).format(now);
+    }
+  };
+  $("clock").textContent = fmt({
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: c.hour12 ? "h12" : "h23",
+  });
+  $("date").textContent = c.date
+    ? fmt({ weekday: "long", day: "numeric", month: "long" })
+    : "";
+}
+
+function draw() {
+  const g = S.general;
+  document.body.style.background = g.bg;
+  $("brand").hidden = !g.showBrand;
+  $("brand").replaceChildren(
+    ...(g.image ? [el("img", { src: g.image, alt: "" })] : []),
+    g.brandText,
+  );
+  style($("clock"), S.clock);
+  style($("date"), S.clock);
+  $("groups").replaceChildren(
+    ...S.groups.map((group) =>
+      el(
+        "section",
+        {},
+        style(el("h2", { textContent: group.name }), S.groupStyle),
+        ...group.links.map((l) => {
+          const a = style(el("a", { textContent: l.name }), S.linkStyle);
+          if (href(l.url)) a.href = href(l.url);
+          if (g.showKeys && l.key) a.append(el("kbd", { textContent: l.key }));
+          return a;
+        }),
+      ),
+    ),
+  );
+  tick();
+}
+const save = () => {
+  draw();
+  browser.storage.local.set({ settings: S });
+};
+
+function field(label, obj, key, type = "text", extra = {}) {
+  const box = type === "checkbox";
+  const input = el("input", {
+    type,
+    ...extra,
+    [box ? "checked" : "value"]: obj[key],
+  });
+  input.oninput = () => {
+    obj[key] = box ? input.checked : input.value;
+    save();
+  };
+  if (extra.list) input.setAttribute("list", extra.list);
+  return el("label", {}, label, input);
+}
+const btn = (textContent, onclick, title = textContent) =>
+  el("button", { textContent, onclick, title, ariaLabel: title });
+const change = (fn) => {
+  fn();
+  save();
+  panel();
+};
+const moves = (list, i) =>
+  [
+    ["↑", -1, "Move up"],
+    ["↓", 1, "Move down"],
+  ]
+    .map(([t, d, title]) =>
+      btn(
+        t,
+        () => {
+          if (list[i + d])
+            change(() => ([list[i], list[i + d]] = [list[i + d], list[i]]));
+        },
+        title,
+      ),
+    )
+    .concat(btn("×", () => change(() => list.splice(i, 1)), "Remove"));
+const look = (s) => [
+  field("Color", s, "color", "color"),
+  field("Font", s, "font", "text", {
+    list: "fonts",
+    placeholder: "JetBrains Mono",
+  }),
+];
+
+function bound(obj, key, placeholder, className = "", after = () => {}) {
+  const i = el("input", {
+    value: obj[key],
+    placeholder,
+    className,
+    ariaLabel: placeholder,
+  });
+  i.oninput = () => {
+    obj[key] =
+      className === "key"
+        ? i.value.toLowerCase().replace(/[^a-z0-9]/g, "")
+        : i.value;
+    if (className === "key") i.value = obj[key];
+    save();
+    after();
+  };
+  return i;
+}
+function flagKeys() {
+  const all = [...$("panel").querySelectorAll(".key")];
+  all.forEach((i) => {
+    i.classList.toggle(
+      "bad",
+      !!i.value && all.filter((o) => o.value === i.value).length > 1,
+    );
+  });
+}
+
+function panel() {
+  const g = S.general,
+    top = $("panel").scrollTop;
+  const zone = el(
+    "select",
+    {},
+    el("option", { value: "", textContent: "System" }),
+    ...Intl.supportedValuesOf("timeZone").map((z) =>
+      el("option", { value: z, textContent: z }),
+    ),
+  );
+  zone.value = S.clock.zone;
+  zone.onchange = () => {
+    S.clock.zone = zone.value;
+    save();
+  };
+
+  const file = (accept, onpick) => {
+    const i = el("input", { type: "file", accept, hidden: true });
+    i.onchange = () => i.files[0] && onpick(i.files[0]);
+    return i;
+  };
+  const image = file("image/*", (f) => {
+    if (f.size > 1e6) return alert("Choose an image under 1 MB.");
+    const r = new FileReader();
+    r.onload = () => change(() => (g.image = r.result));
+    r.readAsDataURL(f);
+  });
+  const load = file(".json", async (f) => {
+    try {
+      const data = JSON.parse(await f.text());
+      if (data.version !== 1) throw 0;
+      change(() => (S = clean(data)));
+    } catch {
+      alert("That file isn’t a settings export from this add-on.");
+    }
+  });
+  const exportJson = () =>
+    el("a", {
+      download: "minimal-start.json",
+      href: URL.createObjectURL(
+        new Blob([JSON.stringify(S, null, 2)], { type: "application/json" }),
+      ),
+    }).click();
+
+  $("panel").replaceChildren(
+    btn("Close", toggle),
+    el(
+      "datalist",
+      { id: "fonts" },
+      ...["monospace", "serif", "sans-serif"].map((value) =>
+        el("option", { value }),
+      ),
+    ),
+    el("h3", { textContent: "General" }),
+    field("Show brand", g, "showBrand", "checkbox"),
+    field("Brand text", g, "brandText"),
+    el(
+      "div",
+      { className: "row" },
+      btn("Choose image", () => image.click()),
+      btn("Remove image", () => change(() => (g.image = ""))),
+      image,
+    ),
+    field("Background", g, "bg", "color"),
+    field("Instant shortcuts", g, "instant", "checkbox"),
+    el("small", {
+      textContent:
+        "Focus the page on new tabs. Press Ctrl+L to type an address.",
+    }),
+    field("Show shortcut letters", g, "showKeys", "checkbox"),
+    el("h3", { textContent: "Clock" }),
+    ...look(S.clock),
+    el("label", {}, "Timezone", zone),
+    field("12-hour", S.clock, "hour12", "checkbox"),
+    field("Show date", S.clock, "date", "checkbox"),
+    el("h3", { textContent: "Groups" }),
+    ...look(S.groupStyle),
+    ...S.groups.map((x, i) =>
+      el(
+        "div",
+        { className: "row" },
+        bound(x, "name", "Group name"),
+        ...moves(S.groups, i),
+      ),
+    ),
+    btn("Add group", () =>
+      change(() => S.groups.push({ name: "New group", links: [] })),
+    ),
+    el("h3", { textContent: "Links" }),
+    ...look(S.linkStyle),
+    ...S.groups.flatMap((x) => [
+      el("p", { textContent: x.name }),
+      ...x.links.flatMap((l, i) => [
+        el(
+          "div",
+          { className: "row" },
+          bound(l, "name", "Name"),
+          bound(l, "key", "Key", "key", flagKeys),
+          ...moves(x.links, i),
+        ),
+        el("div", { className: "row" }, bound(l, "url", "https://…")),
+      ]),
+      btn(
+        "Add link",
+        () => change(() => x.links.push(L("", "", ""))),
+        "Add link",
+      ),
+    ]),
+    el("h3", { textContent: "Backup" }),
+    el(
+      "div",
+      { className: "row" },
+      btn("Export", exportJson),
+      btn("Import", () => load.click()),
+      btn("Reset colors", () =>
+        change(() => {
+          for (const p of ["clock", "groupStyle", "linkStyle"])
+            S[p].color = DEFAULTS[p].color;
+          g.bg = DEFAULTS.general.bg;
+        }),
+      ),
+      load,
+    ),
+  );
+  $("panel")
+    .querySelectorAll(".key")
+    .forEach((i) => (i.maxLength = 3));
+  flagKeys();
+  $("panel").scrollTop = top;
+}
+function toggle() {
+  const open = $("panel").hidden;
+  if (open) panel();
+  $("panel").hidden = !open;
+  document.body.classList.toggle("open", open);
+  $("edit").hidden = open;
+}
+
+// shortcuts: wait only when another key starts the same way
+let typed = "",
+  timer;
+const reset = () => {
+  clearTimeout(timer);
+  typed = "";
+};
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") return reset();
+  if (
+    !S ||
+    !$("panel").hidden ||
+    e.ctrlKey ||
+    e.altKey ||
+    e.metaKey ||
+    e.repeat ||
+    !/^[a-z0-9]$/i.test(e.key)
+  )
+    return;
+  clearTimeout(timer);
+  const links = S.groups
+    .flatMap((g) => g.links)
+    .filter((l) => l.key && href(l.url));
+  const match = (k) => ({
+    exact: links.find((l) => l.key === k),
+    longer: links.some((l) => l.key !== k && l.key.startsWith(k)),
+  });
+  typed += e.key.toLowerCase();
+  let m = match(typed);
+  if (!m.exact && !m.longer) {
+    typed = e.key.toLowerCase();
+    m = match(typed);
+  }
+  const go = () => {
+    reset();
+    if (m.exact) location.href = href(m.exact.url);
+  };
+  if (m.longer) timer = setTimeout(go, m.exact ? 500 : 1500);
+  else go();
+});
+
+(async () => {
+  S = clean((await browser.storage.local.get("settings")).settings);
+  // instant shortcuts: reopen the tab so the page, not the address bar, has focus
+  if (S.general.instant && !location.search) {
+    const tab = await browser.tabs.getCurrent();
+    await browser.tabs.create({
+      url: browser.runtime.getURL("newtab.html?focus"),
+      index: tab.index,
+      windowId: tab.windowId,
+      cookieStoreId: tab.cookieStoreId,
+    });
+    return browser.tabs.remove(tab.id);
+  }
+  $("edit").onclick = toggle;
+  draw();
+  setInterval(tick, 1000);
+})();
