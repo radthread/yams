@@ -1,15 +1,16 @@
 <h1 align="center">yams</h1>
 
-YAMS (Yet Another Minimal Startpage) is a quiet start page for Firefox.<br>
-It replaces your new tab and homepage with a clock, your links, and keyboard shortcuts — nothing else. Here's some features:
+YAMS stands for Yet Another Minimal Startpage. It's a Firefox extension that replaces your new tab and homepage with a clock and your links. You can also give each link a keyboard shortcut, so `g` opens GitHub, `y` opens YouTube, and so on.
 
-- 🕰 Clock with timezone, 12/24-hour, and optional date
-- 🔗 Link groups you can add, remove, and reorder
-- ⌨️ Keyboard shortcuts for every link, including multi-key ones
-- 🎨 Custom colors, fonts, background, and brand text or image
-- 💾 Settings export and import as JSON
-- 🔒 Private by default — settings stay in your browser, nothing leaves it
-- ⚡️ Fast & lightweight, plain HTML, CSS, and JavaScript with no frameworks
+Some stuff it can do:
+
+- 🕰 Clock with timezone, 12/24 hour, and date if you want it
+- 🔗 Link groups, add/remove/reorder them however you like
+- ⌨️ Shortcuts can be more than one key, like `gh`
+- 🎨 Change the colors, fonts, background, and the brand text or image
+- 💾 Export and import your settings as JSON
+- 🔒 Everything is stored locally in your browser
+- ⚡️ Just plain HTML, CSS, and JavaScript, no frameworks
 
 <br>
 
@@ -17,20 +18,20 @@ It replaces your new tab and homepage with a clock, your links, and keyboard sho
 
 Coming to Firefox Add-ons soon.
 
-Until then, you can load it manually:
+For now you have to load it manually:
 
-1. Clone this repository: `git clone https://github.com/radwire/yams.git`
-2. Open `about:debugging#/runtime/this-firefox` in Firefox.
-3. Click **Load Temporary Add-on** and select `manifest.json` from the cloned repo.
-4. Open a new tab. Temporary add-ons go away when Firefox restarts, so you'd load it again after that.
+1. Clone the repo: `git clone https://github.com/radwire/yams.git`
+2. Open `about:debugging#/runtime/this-firefox` in Firefox
+3. Click **Load Temporary Add-on** and pick `manifest.json` from the cloned folder
+4. Open a new tab
 
-Click **edit** in the bottom right to make it yours.
+Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that. To change things, click **edit** in the bottom right.
 
 <br>
 
 ## ✍️ Contribute
 
-YAMS is open to pull requests and [issues](https://github.com/radwire/yams/issues). Bug reports, feature ideas, and fixes are all welcome.
+I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one.
 
 <br>
 
