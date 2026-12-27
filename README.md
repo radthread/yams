@@ -29,4 +29,6 @@ Click **edit** in the bottom right. You can change the brand text/image, backgro
 
 ## License
 
-This repo is licensed under the [GPL-3.0 License](./LICENSE). The bundled JetBrains Mono font is under the SIL Open Font License, see [`FONT-LICENSE.txt`](./FONT-LICENSE.txt).
+Copyright (C) 2026 radwire
+
+This project is licensed under the [GNU General Public License v3.0 only](./LICENSE) (GPL-3.0-only). The bundled JetBrains Mono font is under the SIL Open Font License, see [`FONT-LICENSE.txt`](./FONT-LICENSE.txt).
