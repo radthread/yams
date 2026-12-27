@@ -1,6 +1,6 @@
 <h1 align="center">yams</h1>
 
-YAMS stands for Yet Another Minimal Startpage. It's a Firefox extension that replaces your new tab and homepage with a clock and your links. You can also give each link a keyboard shortcut, so `g` opens GitHub, `y` opens YouTube, and so on.
+YAMS (Yet Another Minimal Startpage) is a Firefox extension that replaces your new tab and homepage with a clock and your links. You can also give each link a keyboard shortcut, so `g` opens GitHub, `y` opens YouTube, and so on.
 
 Some stuff it can do:
 
