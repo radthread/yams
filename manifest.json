@@ -10,23 +10,13 @@
     "96": "icons/icon.svg",
     "128": "icons/icon.svg"
   },
-  "permissions": [
-    "storage"
-  ],
-  "chrome_url_overrides": {
-    "newtab": "index.html"
-  },
-  "chrome_settings_overrides": {
-    "homepage": "index.html"
-  },
+  "permissions": ["storage"],
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "chrome_settings_overrides": { "homepage": "index.html" },
   "browser_specific_settings": {
     "gecko": {
       "id": "yams@radwire",
-      "data_collection_permissions": {
-        "required": [
-          "none"
-        ]
-      }
+      "data_collection_permissions": { "required": ["none"] }
     }
   }
 }
