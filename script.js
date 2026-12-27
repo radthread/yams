@@ -148,16 +148,17 @@ const save = () => {
 
 function field(label, obj, key, type = "text", extra = {}) {
   const box = type === "checkbox";
+  const { list, ...rest } = extra;
   const input = el("input", {
     type,
-    ...extra,
+    ...rest,
     [box ? "checked" : "value"]: obj[key],
   });
   input.oninput = () => {
     obj[key] = box ? input.checked : input.value;
     save();
   };
-  if (extra.list) input.setAttribute("list", extra.list);
+  if (list) input.setAttribute("list", list);
   return el("label", {}, label, input);
 }
 const btn = (textContent, onclick, title = textContent) =>
