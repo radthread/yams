@@ -6,6 +6,7 @@ const DEFAULTS = {
     brandText: "",
     image: "",
     bg: "#0e0e0e",
+    icon: "dark",
     instant: false,
     showKeys: true,
   },
@@ -68,6 +69,7 @@ function clean(data) {
       ),
     }));
   if (!out.general.image.startsWith("data:image/")) out.general.image = "";
+  if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
   return out;
 }
 
@@ -116,6 +118,8 @@ function tick() {
 
 function draw() {
   const g = S.general;
+  document.querySelector('link[rel="icon"]').href =
+    g.icon === "light" ? "icons/icon-light.svg" : "icons/icon.svg";
   document.body.style.background = g.bg;
   $("brand").hidden = !g.showBrand;
   $("brand").replaceChildren(
@@ -236,6 +240,17 @@ function panel() {
     S.clock.zone = zone.value;
     save();
   };
+  const icon = el(
+    "select",
+    {},
+    el("option", { value: "dark", textContent: "Dark" }),
+    el("option", { value: "light", textContent: "Light" }),
+  );
+  icon.value = g.icon;
+  icon.onchange = () => {
+    g.icon = icon.value;
+    save();
+  };
 
   const file = (accept, onpick) => {
     const i = el("input", { type: "file", accept, hidden: true });
@@ -285,6 +300,7 @@ function panel() {
       image,
     ),
     field("Background", g, "bg", "color"),
+    el("label", {}, "Icon", icon),
     field("Instant shortcuts", g, "instant", "checkbox"),
     el("small", {
       textContent:

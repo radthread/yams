@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/icon.svg" width="128" alt="YAMS icon" /></p>
+
 <h1 align="center">YAMS</h1>
 
 YAMS (Yet Another Minimal Startpage) is a minimal startpage for Firefox. It replaces your new tab and homepage with just a clock and your links, grouped however you want them. Each link can have a keyboard shortcut too, so `g` opens GitHub, `y` opens YouTube, and so on.
