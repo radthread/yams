@@ -1,0 +1,42 @@
+<h1 align="center">yams</h1>
+
+YAMS (Yet Another Minimal Startpage) is a minimal startpage for Firefox. It replaces your new tab and homepage with just a clock and your links, grouped however you want them. Each link can have a keyboard shortcut too, so `g` opens GitHub, `y` opens YouTube, and so on.
+
+Some stuff it can do:
+
+- 🕰 Clock with timezone, 12/24 hour, and date if you want it
+- 🔗 Link groups, add/remove/reorder them however you like
+- ⌨️ Shortcuts can be more than one key, like `gh`
+- 🎨 Change the colors, fonts, background, and the brand text or image
+- 💾 Export and import your settings as JSON
+- 🔒 Everything is stored locally in your browser
+- ⚡️ Just plain HTML, CSS, and JavaScript, no frameworks
+
+<br>
+
+## 🚀 Install
+
+Coming to Firefox Add-ons soon.
+
+For now you have to load it manually:
+
+1. Clone the repo: `git clone https://github.com/radwire/yams.git`
+2. Open `about:debugging#/runtime/this-firefox` in Firefox
+3. Click **Load Temporary Add-on** and pick `manifest.json` from the cloned folder
+4. Open a new tab
+
+Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that. To change things, click **edit** in the bottom right.
+
+<br>
+
+## ✍️ Contribute
+
+I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one.
+
+<br>
+
+## License
+
+Copyright (C) 2026 radwire
+
+This project is licensed under the [GNU General Public License v3.0 only](./LICENSE) (GPL-3.0-only). The bundled JetBrains Mono font is under the SIL Open Font License, see [`FONT-LICENSE.txt`](./FONT-LICENSE.txt).
