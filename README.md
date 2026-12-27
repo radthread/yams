@@ -1,24 +1,38 @@
-# yams
-![License](https://img.shields.io/github/license/radwire/yams)
-![Browser](https://img.shields.io/badge/Browser-Firefox-FF7139)
-![Repo Size](https://img.shields.io/github/repo-size/radwire/yams)
+<h1 align="center">yams</h1>
 
-YAMS (Yet Another Minimal Startpage). A quiet start page with a clock, your links and keyboard shortcuts.
+YAMS (Yet Another Minimal Startpage) is a quiet start page for Firefox.<br>
+It replaces your new tab and homepage with a clock, your links, and keyboard shortcuts — nothing else. Here's some features:
 
-## How to use this repo
+- 🕰 Clock with timezone, 12/24-hour, and optional date
+- 🔗 Link groups you can add, remove, and reorder
+- ⌨️ Keyboard shortcuts for every link, including multi-key ones
+- 🎨 Custom colors, fonts, background, and brand text or image
+- 💾 Settings export and import as JSON
+- 🔒 Private by default — settings stay in your browser, nothing leaves it
+- ⚡️ Fast & lightweight, plain HTML, CSS, and JavaScript with no frameworks
 
-### Clone the repo:
-```bash
-git clone https://github.com/radwire/yams.git
-```
+<br>
 
-### Load it in Firefox:
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on** and select `manifest.json` from the cloned repo.
-3. Open a new tab. Temporary add-ons go away when Firefox restarts, so you'd load it again after that.
+## 🚀 Install
 
-### Make it yours:
-Click **edit** in the bottom right. You can change the brand text/image, background, clock (timezone, 12-hour, date), colors and fonts, and add/remove/reorder groups and links. Each link can have a shortcut key, so pressing `g` goes to GitHub, `y` to YouTube, and so on. Settings can be exported and imported as JSON from the same panel.
+Coming to Firefox Add-ons soon.
+
+Until then, you can load it manually:
+
+1. Clone this repository: `git clone https://github.com/radwire/yams.git`
+2. Open `about:debugging#/runtime/this-firefox` in Firefox.
+3. Click **Load Temporary Add-on** and select `manifest.json` from the cloned repo.
+4. Open a new tab. Temporary add-ons go away when Firefox restarts, so you'd load it again after that.
+
+Click **edit** in the bottom right to make it yours.
+
+<br>
+
+## ✍️ Contribute
+
+YAMS is open to pull requests and [issues](https://github.com/radwire/yams/issues). Bug reports, feature ideas, and fixes are all welcome.
+
+<br>
 
 ## License
 
