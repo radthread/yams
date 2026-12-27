@@ -144,3 +144,9 @@ small {
   display: block;
   opacity: 0.6;
 }
+.credit {
+  margin-top: 24px;
+}
+.credit a {
+  color: inherit;
+}

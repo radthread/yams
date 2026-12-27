@@ -343,6 +343,24 @@ function panel() {
       ),
       load,
     ),
+    el(
+      "small",
+      { className: "credit" },
+      "YAMS by ",
+      el("a", {
+        href: "https://github.com/radwire",
+        target: "_blank",
+        rel: "noreferrer",
+        textContent: "radwire",
+      }),
+      " \u00b7 ",
+      el("a", {
+        href: "https://github.com/radwire/yams",
+        target: "_blank",
+        rel: "noreferrer",
+        textContent: "Source code",
+      }),
+    ),
   );
   $("panel")
     .querySelectorAll(".key")
