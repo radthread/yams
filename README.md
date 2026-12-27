@@ -5,13 +5,6 @@
 
 YAMS (Yet Another Minimal Startpage). A quiet start page with a clock, your links and keyboard shortcuts.
 
-## What's inside
-- [`manifest.json`](./manifest.json): Extension manifest, replaces the new tab and homepage with `index.html`.
-- [`index.html`](./index.html): The startpage itself, just a clock, a date, and your link groups.
-- [`script.js`](./script.js): Clock, shortcuts, and the edit panel. Settings are stored locally, nothing leaves the browser.
-- [`style.css`](./style.css): The dark monospace styling.
-- [`font.woff2`](./font.woff2): Bundled JetBrains Mono, so the page looks the same everywhere.
-
 ## How to use this repo
 
 ### Clone the repo:
