@@ -14,7 +14,7 @@ Some stuff it can do:
 
 <br>
 
-## 🚀 Install
+## Install
 
 Coming to Firefox Add-ons soon.
 
@@ -29,7 +29,7 @@ Temporary add-ons get removed when Firefox restarts, so you'll have to load it a
 
 <br>
 
-## ✍️ Contribute
+## Contribute
 
 I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one.
 
