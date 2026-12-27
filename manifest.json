@@ -1,5 +1,5 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "YAMS (Yet Another Minimal Startpage)",
   "version": "1.0",
   "description": "A quiet start page with a clock, your links and keyboard shortcuts.",

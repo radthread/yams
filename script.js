@@ -274,7 +274,7 @@ function panel() {
   });
   const exportJson = () =>
     el("a", {
-      download: "minimal-start.json",
+      download: "yams.json",
       href: URL.createObjectURL(
         new Blob([JSON.stringify(S, null, 2)], { type: "application/json" }),
       ),
