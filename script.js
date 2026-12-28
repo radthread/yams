@@ -10,10 +10,10 @@ const DEFAULTS = {
     instant: false,
     showKeys: true,
   },
-  clock: { color: "#e6e6e6", font: "", zone: "", hour12: false, date: false },
-  brandStyle: { color: "#e6e6e6", font: "" },
-  groupStyle: { color: "#e6e6e6", font: "" },
-  linkStyle: { color: "#a0a0a0", font: "" },
+  clock: { color: "#cfcfcf", font: "", zone: "", hour12: false, date: false },
+  brandStyle: { color: "#8a8a8a", font: "" },
+  groupStyle: { color: "#cfcfcf", font: "" },
+  linkStyle: { color: "#8a8a8a", font: "" },
   groups: [
     {
       name: "Social",
@@ -52,7 +52,13 @@ let S;
 // accept only known shapes, so a bad import can't break the page
 function clean(data) {
   const out = structuredClone(DEFAULTS);
-  for (const part of ["general", "clock", "brandStyle", "groupStyle", "linkStyle"])
+  for (const part of [
+    "general",
+    "clock",
+    "brandStyle",
+    "groupStyle",
+    "linkStyle",
+  ])
     for (const k in out[part])
       if (typeof data?.[part]?.[k] === typeof out[part][k])
         out[part][k] = data[part][k];
