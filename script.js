@@ -69,10 +69,15 @@ const formatShortcut = (combo) =>
     .split("+")
     .map((p) => p[0].toUpperCase() + p.slice(1))
     .join("+");
+// e.code names the physical key, so Shift+2 is still "2", not "@"
+const keyName = (e) =>
+  e.code.startsWith("Digit") || e.code.startsWith("Key")
+    ? e.code.slice(-1).toLowerCase()
+    : e.key.toLowerCase();
 const matchesShortcut = (e, combo) => {
   const parts = combo.split("+");
   return (
-    e.key.toLowerCase() === parts.at(-1) &&
+    keyName(e) === parts.at(-1) &&
     e.ctrlKey === parts.includes("ctrl") &&
     e.altKey === parts.includes("alt") &&
     e.shiftKey === parts.includes("shift") &&
@@ -334,7 +339,7 @@ function panel() {
     if (!/^[a-z0-9]$/i.test(e.key))
       return reject("Use a letter or digit with Ctrl or Alt.");
     if (!e.ctrlKey && !e.altKey) {
-      const key = e.key.toLowerCase();
+      const key = keyName(e);
       const clash = S.groups
         .flatMap((x) => x.links)
         .some((l) => l.key === key || l.key.startsWith(key));
