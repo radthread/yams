@@ -11,6 +11,7 @@ const DEFAULTS = {
     showKeys: true,
   },
   clock: { color: "#e6e6e6", font: "", zone: "", hour12: false, date: false },
+  brandStyle: { color: "#e6e6e6", font: "" },
   groupStyle: { color: "#e6e6e6", font: "" },
   linkStyle: { color: "#a0a0a0", font: "" },
   groups: [
@@ -51,7 +52,7 @@ let S;
 // accept only known shapes, so a bad import can't break the page
 function clean(data) {
   const out = structuredClone(DEFAULTS);
-  for (const part of ["general", "clock", "groupStyle", "linkStyle"])
+  for (const part of ["general", "clock", "brandStyle", "groupStyle", "linkStyle"])
     for (const k in out[part])
       if (typeof data?.[part]?.[k] === typeof out[part][k])
         out[part][k] = data[part][k];
@@ -122,6 +123,7 @@ function draw() {
     g.icon === "light" ? "icons/icon-light.svg" : "icons/icon.svg";
   document.body.style.background = g.bg;
   $("brand").hidden = !g.showBrand;
+  style($("brand"), S.brandStyle);
   $("brand").replaceChildren(
     ...(g.image ? [el("img", { src: g.image, alt: "" })] : []),
     g.brandText,
@@ -152,7 +154,7 @@ const save = () => {
 
 function field(label, obj, key, type = "text", extra = {}) {
   const box = type === "checkbox";
-  const { list, ...rest } = extra;
+  const { list, after, ...rest } = extra;
   const input = el("input", {
     type,
     ...rest,
@@ -161,6 +163,7 @@ function field(label, obj, key, type = "text", extra = {}) {
   input.oninput = () => {
     obj[key] = box ? input.checked : input.value;
     save();
+    after?.();
   };
   if (list) input.setAttribute("list", list);
   return el("label", {}, label, input);
@@ -290,7 +293,7 @@ function panel() {
       ),
     ),
     el("h3", { textContent: "General" }),
-    field("Show brand", g, "showBrand", "checkbox"),
+    field("Show brand", g, "showBrand", "checkbox", { after: () => panel() }),
     field("Brand text", g, "brandText"),
     el(
       "div",
@@ -299,6 +302,15 @@ function panel() {
       btn("Remove image", () => change(() => (g.image = ""))),
       image,
     ),
+    ...(g.showBrand
+      ? [
+          field("Brand color", S.brandStyle, "color", "color"),
+          field("Brand font", S.brandStyle, "font", "text", {
+            list: "fonts",
+            placeholder: "JetBrains Mono",
+          }),
+        ]
+      : []),
     field("Background", g, "bg", "color"),
     el("label", {}, "Icon", icon),
     field("Instant shortcuts", g, "instant", "checkbox"),
