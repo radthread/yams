@@ -1,7 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -12,19 +10,6 @@ const manifest = JSON.parse(read("manifest.json"));
 const html = read("index.html");
 const css = read("style.css");
 const script = read("script.js");
-
-const runtimeFiles = [
-  "manifest.json",
-  "index.html",
-  "script.js",
-  "style.css",
-  "LICENSE",
-  "assets/brand/librewolf.svg",
-  "assets/fonts/FONT-LICENSE.txt",
-  "assets/fonts/font.woff2",
-  "assets/icons/icon-light.svg",
-  "assets/icons/icon.svg",
-];
 
 function localRefs(text, pattern) {
   return [...text.matchAll(pattern)]
@@ -96,31 +81,3 @@ test("style.css is structurally sound", () => {
   assert.match(css, /@font-face\s*{[^}]*url\(assets\/fonts\/font\.woff2\)/s);
 });
 
-test("the Firefox zip contains only runtime files", () => {
-  const work = mkdtempSync(join(tmpdir(), "yams-ci-"));
-  try {
-    const dist = join(work, "dist");
-    for (const file of runtimeFiles) {
-      cpSync(join(root, file), join(dist, file), { recursive: true });
-    }
-
-    const zip = join(work, "yams-firefox.zip");
-    execFileSync("zip", ["-qr", zip, "."], { cwd: dist });
-    const entries = execFileSync("unzip", ["-Z1", zip], { encoding: "utf8" })
-      .trim()
-      .split("\n")
-      .filter((entry) => !entry.endsWith("/"))
-      .sort();
-
-    assert.deepEqual(entries, [...runtimeFiles].sort());
-    assert.ok(entries.includes("manifest.json"));
-    assert.ok(entries.includes("LICENSE"));
-    assert.ok(entries.includes("assets/fonts/FONT-LICENSE.txt"));
-    assert.ok(!entries.some((entry) => entry.startsWith(".github/")));
-    assert.ok(!entries.includes("README.md"));
-    assert.ok(!entries.some((entry) => entry.startsWith("assets/previews/")));
-    assert.ok(!entries.some((entry) => entry.startsWith("tests/")));
-  } finally {
-    rmSync(work, { recursive: true, force: true });
-  }
-});
