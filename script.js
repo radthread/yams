@@ -8,6 +8,7 @@ const DEFAULTS = {
     bg: "#0e0e0e",
     icon: "dark",
     instant: false,
+    panelKey: "e",
     showKeys: true,
   },
   clock: { color: "#cfcfcf", font: "", zone: "", hour12: false, date: false },
@@ -77,6 +78,9 @@ function clean(data) {
     }));
   if (!out.general.image.startsWith("data:image/")) out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
+  out.general.panelKey = /^[a-z0-9]$/i.test(out.general.panelKey)
+    ? out.general.panelKey.toLowerCase()
+    : "e";
   return out;
 }
 
@@ -325,6 +329,19 @@ function panel() {
         "Focus the page on new tabs. Press Ctrl+L to type an address.",
     }),
     field("Show shortcut letters", g, "showKeys", "checkbox"),
+    field("Panel shortcut", g, "panelKey", "text", {
+      maxLength: 1,
+      placeholder: "e",
+      after: () => {
+        if (/^[a-z0-9]$/i.test(g.panelKey)) {
+          g.panelKey = g.panelKey.toLowerCase();
+          save();
+        }
+      },
+    }),
+    el("small", {
+      textContent: "Used with Alt to open the settings panel.",
+    }),
     el("h3", { textContent: "Clock" }),
     ...look(S.clock),
     el("label", {}, "Timezone", zone),
@@ -419,9 +436,9 @@ const reset = () => {
   typed = "";
 };
 addEventListener("keydown", (e) => {
-  if (e.altKey && e.key.toLowerCase() === "e") {
+  if (S && e.altKey && e.key.toLowerCase() === (S.general.panelKey || "e")) {
     e.preventDefault();
-    if (S && $("panel").hidden) toggle();
+    toggle();
     return reset();
   }
   if (e.key === "Escape") {
