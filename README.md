@@ -44,18 +44,19 @@ I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). 
 
 ## Todo
 
-- [ ] Add CI/CD
 - [ ] Host it on GitHub Pages for people who use New Tab Override extension
-- [ ] Add a few more screenshots
-- [ ] Set up contribution templates for issues and pull requests
+- [ ] Publish to Firefox Add-ons from CD
 
 <br>
 
 ## Screenshots
 
 ![YAMS with the settings panel open](assets/previews/preview-02.png)
-
-![YAMS settings panel](assets/previews/preview-03.png)
+![YAMS dark mode 01](assets/previews/preview-03.png)
+![YAMS dark mode 02](assets/previews/preview-04.png)
+![YAMS dark mode 03](assets/previews/preview-05.png)
+![YAMS light mode 01](assets/previews/preview-06.png)
+![YAMS light mode 02](assets/previews/preview-07.png)
 
 <br>
 
