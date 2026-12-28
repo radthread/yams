@@ -36,26 +36,36 @@ To change things, click **edit** in the bottom right or press `Alt+E`.
 
 <br>
 
+## Philosophy
+
+YAMS is minimal on purpose. The page exists to show you the time and get you to your links, then get out of the way. A feature fits here if it helps with that. If it gives you a reason to stay on the new tab, it probably doesn't.
+
+Changing a property that already exists is fine. If the edit button color can't be changed and you want to fix that, go ahead. Adding a new kind of customization is where it stops: no gradient or image backgrounds, no font size settings for the clock or the links, no widgets, no auto backup. Hiding something behind a setting doesn't make it minimal either, the code and the maintenance are still there.
+
+Everything stays local too. No network requests, and no permissions beyond storage.
+
+<br>
+
 ## Contribute
 
-I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one.
+I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one. For feature requests, please check the [Philosophy](#philosophy) section first so we don't waste each other's time.
 
 <br>
 
 ## Todo
 
-- [ ] Add CI/CD
 - [ ] Host it on GitHub Pages for people who use New Tab Override extension
-- [ ] Add a few more screenshots
-- [ ] Set up contribution templates for issues and pull requests
 
 <br>
 
 ## Screenshots
 
 ![YAMS with the settings panel open](assets/previews/preview-02.png)
-
-![YAMS settings panel](assets/previews/preview-03.png)
+![YAMS dark mode 01](assets/previews/preview-03.png)
+![YAMS dark mode 02](assets/previews/preview-04.png)
+![YAMS dark mode 03](assets/previews/preview-05.png)
+![YAMS light mode 01](assets/previews/preview-06.png)
+![YAMS light mode 02](assets/previews/preview-07.png)
 
 <br>
 
