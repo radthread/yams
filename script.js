@@ -466,7 +466,7 @@ addEventListener("keydown", (e) => {
   if (S.general.instant && !location.search) {
     const tab = await browser.tabs.getCurrent();
     await browser.tabs.create({
-      url: browser.runtime.getURL("newtab.html?focus"),
+      url: browser.runtime.getURL("index.html?focus"),
       index: tab.index,
       windowId: tab.windowId,
       cookieStoreId: tab.cookieStoreId,
