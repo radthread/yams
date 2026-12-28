@@ -196,10 +196,10 @@ function draw() {
     ),
   );
   $("edit").replaceChildren(
-    "edit ",
-    el("kbd", {
-      textContent: formatShortcut(S.general.panelShortcut),
-    }),
+    "edit",
+    ...(g.showKeys
+      ? [" ", el("kbd", { textContent: formatShortcut(g.panelShortcut) })]
+      : []),
   );
   tick();
 }
@@ -399,8 +399,8 @@ function panel() {
     el(
       "button",
       { className: "close", onclick: toggle, title: "Close", ariaLabel: "Close" },
-      "Close ",
-      el("kbd", { textContent: "Esc" }),
+      "Close",
+      ...(g.showKeys ? [" ", el("kbd", { textContent: "Esc" })] : []),
     ),
     el(
       "datalist",
