@@ -413,7 +413,15 @@ const reset = () => {
   typed = "";
 };
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape") return reset();
+  if (e.altKey && e.key.toLowerCase() === "e") {
+    e.preventDefault();
+    if (S && $("panel").hidden) toggle();
+    return reset();
+  }
+  if (e.key === "Escape") {
+    if (!$("panel").hidden) toggle();
+    return reset();
+  }
   if (
     !S ||
     !$("panel").hidden ||
