@@ -1,4 +1,4 @@
-<p align="center"><img src="icons/icon.svg" width="128" alt="YAMS icon" /></p>
+<p align="center"><img src="assets/icons/icon.svg" width="128" alt="YAMS icon" /></p>
 
 <h1 align="center">YAMS</h1>
 
@@ -41,4 +41,4 @@ I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). 
 
 Copyright (C) 2026 radwire
 
-This project is licensed under the [GNU General Public License v3.0 only](./LICENSE) (GPL-3.0-only). The bundled JetBrains Mono font is under the SIL Open Font License, see [`FONT-LICENSE.txt`](./FONT-LICENSE.txt).
+This project is licensed under the [GNU General Public License v3.0 only](./LICENSE) (GPL-3.0-only). The bundled JetBrains Mono font is under the SIL Open Font License, see [`assets/fonts/FONT-LICENSE.txt`](./assets/fonts/FONT-LICENSE.txt).

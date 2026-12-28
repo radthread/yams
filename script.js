@@ -3,8 +3,8 @@ const DEFAULTS = {
   version: 1,
   general: {
     showBrand: true,
-    brandText: "",
-    image: "",
+    brandText: "LibreWolf",
+    image: "assets/brand/librewolf.svg",
     bg: "#0e0e0e",
     icon: "dark",
     instant: false,
@@ -112,7 +112,8 @@ function clean(data) {
         ),
       ),
     }));
-  if (!out.general.image.startsWith("data:image/")) out.general.image = "";
+  if (!out.general.image.startsWith("data:image/") && out.general.image !== "assets/brand/librewolf.svg")
+    out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
   out.general.panelShortcut =
     parseShortcut(out.general.panelShortcut) ||
@@ -169,7 +170,7 @@ function tick() {
 function draw() {
   const g = S.general;
   document.querySelector('link[rel="icon"]').href =
-    g.icon === "light" ? "icons/icon-light.svg" : "icons/icon.svg";
+    g.icon === "light" ? "assets/icons/icon-light.svg" : "assets/icons/icon.svg";
   document.body.style.background = g.bg;
   $("brand").hidden = !g.showBrand;
   style($("brand"), S.brandStyle);
