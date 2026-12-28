@@ -19,25 +19,25 @@ const DEFAULTS = {
     {
       name: "Social",
       links: [
-        L("Bluesky", "https://bsky.app", "b"),
-        L("Reddit", "https://reddit.com", "r"),
-        L("YouTube", "https://youtube.com", "y"),
+        L("Bluesky", "bsky.app", "b"),
+        L("Reddit", "reddit.com", "r"),
+        L("YouTube", "youtube.com", "y"),
       ],
     },
     {
       name: "Dev",
       links: [
-        L("nixpkgs", "https://search.nixos.org", "n"),
-        L("Arch Wiki", "https://wiki.archlinux.org", "a"),
-        L("GitHub", "https://github.com", "g"),
+        L("nixpkgs", "search.nixos.org", "n"),
+        L("Arch Wiki", "wiki.archlinux.org", "a"),
+        L("GitHub", "github.com", "g"),
       ],
     },
     {
       name: "Read",
       links: [
-        L("Wikipedia", "https://wikipedia.org", "w"),
-        L("Hacker News", "https://news.ycombinator.com", "h"),
-        L("Lobsters", "https://lobste.rs", "l"),
+        L("Wikipedia", "wikipedia.org", "w"),
+        L("Hacker News", "news.ycombinator.com", "h"),
+        L("Lobsters", "lobste.rs", "l"),
       ],
     },
   ],
@@ -152,6 +152,12 @@ function draw() {
         }),
       ),
     ),
+  );
+  $("edit").replaceChildren(
+    "edit ",
+    el("kbd", {
+      textContent: `Alt+${(S.general.panelKey || "e").toUpperCase()}`,
+    }),
   );
   tick();
 }
@@ -292,7 +298,12 @@ function panel() {
     }).click();
 
   $("panel").replaceChildren(
-    btn("Close", toggle),
+    el(
+      "button",
+      { className: "close", onclick: toggle, title: "Close", ariaLabel: "Close" },
+      "Close ",
+      el("kbd", { textContent: "Esc" }),
+    ),
     el(
       "datalist",
       { id: "fonts" },
@@ -440,7 +451,7 @@ const reset = () => {
 addEventListener("keydown", (e) => {
   if (e.altKey && e.key.toLowerCase() === "e") {
     e.preventDefault();
-    if (S && $("panel").hidden) toggle();
+    if (S) toggle();
     return reset();
   }
   if (e.key === "Escape") {
@@ -481,18 +492,23 @@ addEventListener("keydown", (e) => {
 
 (async () => {
   S = clean((await browser.storage.local.get("settings")).settings);
-  // instant shortcuts: reopen the tab so the page, not the address bar, has focus
-  if (S.general.instant && !location.search) {
-    const tab = await browser.tabs.getCurrent();
-    await browser.tabs.create({
-      url: browser.runtime.getURL("index.html?focus"),
-      index: tab.index,
-      windowId: tab.windowId,
-      cookieStoreId: tab.cookieStoreId,
-    });
-    return browser.tabs.remove(tab.id);
-  }
   $("edit").onclick = toggle;
   draw();
   setInterval(tick, 1000);
+  // instant shortcuts: reopen the tab so the page, not the address bar, has focus
+  if (S.general.instant && !location.search) {
+    try {
+      const tab = await browser.tabs.getCurrent();
+      await browser.tabs.create({
+        url: browser.runtime.getURL("index.html?focus"),
+        index: tab.index,
+        windowId: tab.windowId,
+        active: true,
+        openerTabId: tab.id,
+      });
+      await browser.tabs.remove(tab.id);
+    } catch {
+      // reopening failed, keep this tab usable
+    }
+  }
 })();
