@@ -395,6 +395,7 @@ function panel() {
       ),
     }).click();
 
+  const headings = S.groups.map((x) => el("p", { textContent: x.name }));
   $("panel").replaceChildren(
     el(
       "button",
@@ -435,7 +436,9 @@ function panel() {
       textContent:
         "Focus the page on new tabs. Press Ctrl+L to type an address.",
     }),
-    field("Show shortcut letters", g, "showKeys", "checkbox"),
+    field("Show shortcut letters", g, "showKeys", "checkbox", {
+      after: () => panel(),
+    }),
     el("label", {}, "Panel shortcut", shortcut),
     shortcutNote,
     el("h3", { textContent: "Clock" }),
@@ -460,7 +463,9 @@ function panel() {
       el(
         "div",
         { className: "row" },
-        bound(x, "name", "Group name"),
+        bound(x, "name", "Group name", "", () => {
+          headings[i].textContent = x.name;
+        }),
         ...moves(S.groups, i),
       ),
     ),
@@ -469,8 +474,8 @@ function panel() {
     ),
     el("h3", { textContent: "Links" }),
     ...look(S.linkStyle),
-    ...S.groups.flatMap((x) => [
-      el("p", { textContent: x.name }),
+    ...S.groups.flatMap((x, i) => [
+      headings[i],
       ...x.links.flatMap((l, i) => [
         el(
           "div",
