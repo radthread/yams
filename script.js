@@ -8,7 +8,7 @@ const DEFAULTS = {
     bg: "#0e0e0e",
     icon: "dark",
     instant: false,
-    panelKey: "e",
+    panelShortcut: "alt+e",
     showKeys: true,
   },
   clock: { color: "#cfcfcf", font: "", zone: "", hour12: false, date: false },
@@ -51,6 +51,42 @@ const el = (tag, props = {}, ...kids) => {
 let S;
 
 // accept only known shapes, so a bad import can't break the page
+
+// panel shortcut: modifiers plus one letter or digit, e.g. "ctrl+alt+e"
+const RESERVED = new Set([
+  "ctrl+d", "ctrl+f", "ctrl+k", "ctrl+l", "ctrl+n", "ctrl+q", "ctrl+r",
+  "ctrl+t", "ctrl+w", "ctrl+shift+n", "ctrl+shift+p", "ctrl+shift+q",
+  "ctrl+shift+t", "ctrl+shift+w",
+]);
+const parseShortcut = (value) => {
+  if (typeof value !== "string") return null;
+  const parts = value.toLowerCase().split("+");
+  const key = parts.pop();
+  const mods = ["ctrl", "alt", "shift"].filter((m) => parts.includes(m));
+  if (
+    !/^[a-z0-9]$/.test(key) ||
+    parts.length !== mods.length ||
+    (!mods.includes("ctrl") && !mods.includes("alt"))
+  )
+    return null;
+  const combo = [...mods, key].join("+");
+  return RESERVED.has(combo) ? null : combo;
+};
+const formatShortcut = (combo) =>
+  combo
+    .split("+")
+    .map((p) => p[0].toUpperCase() + p.slice(1))
+    .join("+");
+const matchesShortcut = (e, combo) => {
+  const parts = combo.split("+");
+  return (
+    e.key.toLowerCase() === parts.at(-1) &&
+    e.ctrlKey === parts.includes("ctrl") &&
+    e.altKey === parts.includes("alt") &&
+    e.shiftKey === parts.includes("shift") &&
+    !e.metaKey
+  );
+};
 function clean(data) {
   const out = structuredClone(DEFAULTS);
   for (const part of [
@@ -78,9 +114,12 @@ function clean(data) {
     }));
   if (!out.general.image.startsWith("data:image/")) out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
-  out.general.panelKey = /^[a-z0-9]$/i.test(out.general.panelKey)
-    ? out.general.panelKey.toLowerCase()
-    : "e";
+  out.general.panelShortcut =
+    parseShortcut(out.general.panelShortcut) ||
+    (/^[a-z0-9]$/i.test(out.general.panelKey)
+      ? "alt+" + out.general.panelKey.toLowerCase()
+      : "alt+e");
+  delete out.general.panelKey;
   return out;
 }
 
@@ -158,7 +197,7 @@ function draw() {
   $("edit").replaceChildren(
     "edit ",
     el("kbd", {
-      textContent: `Alt+${(S.general.panelKey || "e").toUpperCase()}`,
+      textContent: formatShortcut(S.general.panelShortcut),
     }),
   );
   tick();
@@ -271,6 +310,63 @@ function panel() {
     save();
   };
 
+  const shortcutNote = el("small", {
+    textContent: "Click, then press the keys. Needs Ctrl or Alt.",
+  });
+  const shortcut = el("input", {
+    type: "text",
+    readOnly: true,
+    value: formatShortcut(g.panelShortcut),
+  });
+  shortcut.onfocus = () => {
+    shortcut.value = "Press keys...";
+    shortcut.classList.remove("bad");
+  };
+  shortcut.onblur = () => {
+    shortcut.value = formatShortcut(g.panelShortcut);
+    shortcut.classList.remove("bad");
+    shortcutNote.textContent = "Click, then press the keys. Needs Ctrl or Alt.";
+  };
+  shortcut.onkeydown = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.key === "Escape") return shortcut.blur();
+    // modifier-only presses and the Windows/Command key never record
+    if (["Control", "Alt", "Shift", "Meta"].includes(e.key) || e.metaKey)
+      return;
+    const reject = (why) => {
+      shortcut.classList.add("bad");
+      shortcutNote.textContent = why;
+    };
+    if (!/^[a-z0-9]$/i.test(e.key))
+      return reject("Use a letter or digit with Ctrl or Alt.");
+    if (!e.ctrlKey && !e.altKey) {
+      const key = e.key.toLowerCase();
+      const clash = S.groups
+        .flatMap((x) => x.links)
+        .some((l) => l.key === key || l.key.startsWith(key));
+      return reject(
+        clash
+          ? "That key is already a link shortcut. Add Ctrl or Alt."
+          : "Add Ctrl or Alt, plain keys are for link shortcuts.",
+      );
+    }
+    const combo = parseShortcut(
+      [
+        e.ctrlKey && "ctrl",
+        e.altKey && "alt",
+        e.shiftKey && "shift",
+        e.key.toLowerCase(),
+      ]
+        .filter(Boolean)
+        .join("+"),
+    );
+    if (!combo) return reject("Firefox reserves that combination.");
+    g.panelShortcut = combo;
+    save();
+    shortcut.blur();
+  };
+
   const file = (accept, onpick) => {
     const i = el("input", { type: "file", accept, hidden: true });
     i.onchange = () => i.files[0] && onpick(i.files[0]);
@@ -340,19 +436,8 @@ function panel() {
         "Focus the page on new tabs. Press Ctrl+L to type an address.",
     }),
     field("Show shortcut letters", g, "showKeys", "checkbox"),
-    field("Panel shortcut", g, "panelKey", "text", {
-      maxLength: 1,
-      placeholder: "e",
-      after: () => {
-        if (/^[a-z0-9]$/i.test(g.panelKey)) {
-          g.panelKey = g.panelKey.toLowerCase();
-          save();
-        }
-      },
-    }),
-    el("small", {
-      textContent: "Used with Alt to open the settings panel.",
-    }),
+    el("label", {}, "Panel shortcut", shortcut),
+    shortcutNote,
     el("h3", { textContent: "Clock" }),
     ...look(S.clock),
     el("label", {}, "Timezone", zone),
@@ -447,7 +532,7 @@ const reset = () => {
   typed = "";
 };
 addEventListener("keydown", (e) => {
-  if (S && e.altKey && e.key.toLowerCase() === (S.general.panelKey || "e")) {
+  if (S && matchesShortcut(e, S.general.panelShortcut)) {
     e.preventDefault();
     toggle();
     return reset();
