@@ -371,7 +371,7 @@ function panel() {
       btn("Import", () => load.click()),
       btn("Reset colors", () =>
         change(() => {
-          for (const p of ["clock", "groupStyle", "linkStyle"])
+          for (const p of ["clock", "brandStyle", "groupStyle", "linkStyle"])
             S[p].color = DEFAULTS[p].color;
           g.bg = DEFAULTS.general.bg;
         }),
