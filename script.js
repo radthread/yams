@@ -151,6 +151,12 @@ function draw() {
       ),
     ),
   );
+  $("edit").replaceChildren(
+    "edit ",
+    el("kbd", {
+      textContent: `Alt+${(S.general.panelKey || "e").toUpperCase()}`,
+    }),
+  );
   tick();
 }
 const save = () => {
@@ -290,7 +296,12 @@ function panel() {
     }).click();
 
   $("panel").replaceChildren(
-    btn("Close", toggle),
+    el(
+      "button",
+      { className: "close", onclick: toggle, title: "Close", ariaLabel: "Close" },
+      "Close ",
+      el("kbd", { textContent: "Esc" }),
+    ),
     el(
       "datalist",
       { id: "fonts" },
