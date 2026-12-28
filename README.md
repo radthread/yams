@@ -6,10 +6,6 @@ YAMS (Yet Another Minimal Startpage) is a minimal startpage for Firefox. It repl
 
 ![YAMS startpage](assets/previews/preview-01.png)
 
-![YAMS with the settings panel open](assets/previews/preview-02.png)
-
-![YAMS settings panel](assets/previews/preview-03.png)
-
 Some stuff it can do:
 
 - 🕰 Clock with timezone, 12/24 hour, and date if you want it
@@ -43,6 +39,22 @@ To change things, click **edit** in the bottom right or press `Alt+E`.
 ## Contribute
 
 I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one.
+
+<br>
+
+## Todo
+
+- [ ] Add CI/CD
+- [ ] Host it on GitHub Pages for people who use a new tab override extension
+- [ ] Add a few more screenshots
+
+<br>
+
+## Screenshots
+
+![YAMS with the settings panel open](assets/previews/preview-02.png)
+
+![YAMS settings panel](assets/previews/preview-03.png)
 
 <br>
 
