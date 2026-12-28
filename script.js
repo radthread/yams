@@ -336,7 +336,7 @@ function panel() {
       shortcut.classList.add("bad");
       shortcutNote.textContent = why;
     };
-    if (!/^[a-z0-9]$/i.test(e.key))
+    if (!/^[a-z0-9]$/.test(keyName(e)))
       return reject("Use a letter or digit with Ctrl or Alt.");
     if (!e.ctrlKey && !e.altKey) {
       const key = keyName(e);
@@ -354,7 +354,7 @@ function panel() {
         e.ctrlKey && "ctrl",
         e.altKey && "alt",
         e.shiftKey && "shift",
-        e.key.toLowerCase(),
+        keyName(e),
       ]
         .filter(Boolean)
         .join("+"),
