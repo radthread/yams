@@ -1,0 +1,33 @@
+name: CD
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the Firefox Add-ons zip
+        run: |
+          mkdir dist
+          cp -r manifest.json index.html script.js style.css LICENSE dist/
+          mkdir -p dist/assets
+          cp -r assets/brand assets/fonts assets/icons dist/assets/
+          npx --yes web-ext lint --source-dir dist
+          cd dist && zip -r "../yams-${GITHUB_REF_NAME#v}-firefox.zip" . && cd ..
+      - name: Build the full zip
+        run: |
+          zip -r "yams-${GITHUB_REF_NAME#v}.zip" . -x ".git/*" "dist/*" "yams-*.zip"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" yams-*.zip --title "$GITHUB_REF_NAME" --generate-notes

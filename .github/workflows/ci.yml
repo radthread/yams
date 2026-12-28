@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check script syntax
+        run: node --check script.js
+      - name: Lint the extension
+        run: |
+          mkdir dist
+          cp -r manifest.json index.html script.js style.css LICENSE dist/
+          mkdir -p dist/assets
+          cp -r assets/brand assets/fonts assets/icons dist/assets/
+          npx --yes web-ext lint --source-dir dist
