@@ -34,7 +34,9 @@ For now you have to load it manually:
 3. Click **Load Temporary Add-on** and pick `manifest.json` from the cloned folder
 4. Open a new tab
 
-Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that. To change things, click **edit** in the bottom right or press `Alt+E`. Press it again or hit `Esc` to close the panel. The panel shortcut can be changed in the settings if `Alt+E` clashes with something.
+Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that.
+
+To change things, click **edit** in the bottom right or press `Alt+E`.
 
 <br>
 
