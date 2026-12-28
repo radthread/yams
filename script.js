@@ -474,6 +474,7 @@ addEventListener("keydown", (e) => {
         index: tab.index,
         windowId: tab.windowId,
         active: true,
+        openerTabId: tab.id,
       });
       await browser.tabs.remove(tab.id);
     } catch {
