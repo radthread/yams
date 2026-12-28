@@ -18,25 +18,25 @@ const DEFAULTS = {
     {
       name: "Social",
       links: [
-        L("Bluesky", "https://bsky.app", "b"),
-        L("Reddit", "https://reddit.com", "r"),
-        L("YouTube", "https://youtube.com", "y"),
+        L("Bluesky", "bsky.app", "b"),
+        L("Reddit", "reddit.com", "r"),
+        L("YouTube", "youtube.com", "y"),
       ],
     },
     {
       name: "Dev",
       links: [
-        L("nixpkgs", "https://search.nixos.org", "n"),
-        L("Arch Wiki", "https://wiki.archlinux.org", "a"),
-        L("GitHub", "https://github.com", "g"),
+        L("nixpkgs", "search.nixos.org", "n"),
+        L("Arch Wiki", "wiki.archlinux.org", "a"),
+        L("GitHub", "github.com", "g"),
       ],
     },
     {
       name: "Read",
       links: [
-        L("Wikipedia", "https://wikipedia.org", "w"),
-        L("Hacker News", "https://news.ycombinator.com", "h"),
-        L("Lobsters", "https://lobste.rs", "l"),
+        L("Wikipedia", "wikipedia.org", "w"),
+        L("Hacker News", "news.ycombinator.com", "h"),
+        L("Lobsters", "lobste.rs", "l"),
       ],
     },
   ],
@@ -68,7 +68,7 @@ function clean(data) {
       links: (Array.isArray(g?.links) ? g.links : []).map((l) =>
         L(
           String(l?.name ?? ""),
-          String(l?.url ?? "").replace(/^https:\/\//i, ""),
+          String(l?.url ?? ""),
           String(l?.key ?? "")
             .toLowerCase()
             .slice(0, 3),
@@ -216,11 +216,8 @@ function bound(obj, key, placeholder, className = "", after = () => {}) {
     obj[key] =
       className === "key"
         ? i.value.toLowerCase().replace(/[^a-z0-9]/g, "")
-        : className === "url"
-          ? i.value.replace(/^https:\/\//i, "")
-          : i.value;
-    if (className === "key" || className === "url")
-      i.value = obj[key];
+        : i.value;
+    if (className === "key") i.value = obj[key];
     save();
     after();
   };
@@ -358,7 +355,7 @@ function panel() {
           bound(l, "key", "Key", "key", flagKeys),
           ...moves(x.links, i),
         ),
-        el("div", { className: "row" }, bound(l, "url", "github.com", "url")),
+        el("div", { className: "row" }, bound(l, "url", "https://…")),
       ]),
       btn(
         "Add link",
