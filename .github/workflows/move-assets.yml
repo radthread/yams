@@ -1,0 +1,20 @@
+name: move assets
+on: push
+permissions:
+  contents: write
+jobs:
+  move:
+    if: github.ref == 'refs/heads/chore/assets-librewolf-brand'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chore/assets-librewolf-brand
+      - run: |
+          git config user.name radthread
+          git config user.email radwiremuse@gmail.com
+          mkdir -p assets/fonts assets/icons
+          git mv -f font.woff2 assets/fonts/font.woff2
+          git rm -q FONT-LICENSE.txt icons/icon.svg icons/icon-light.svg .github/workflows/move-assets.yml
+          git commit -m "chore: move the font and remove the old asset paths"
+          git push
