@@ -3,8 +3,8 @@ const DEFAULTS = {
   version: 1,
   general: {
     showBrand: true,
-    brandText: "",
-    image: "",
+    brandText: "LibreWolf",
+    image: "assets/brand/librewolf.svg",
     bg: "#0e0e0e",
     icon: "dark",
     instant: false,
@@ -13,6 +13,7 @@ const DEFAULTS = {
   },
   clock: { color: "#cfcfcf", font: "", zone: "", hour12: false, date: false },
   brandStyle: { color: "#8a8a8a", font: "" },
+  dateStyle: { color: "#8a8a8a", font: "" },
   groupStyle: { color: "#cfcfcf", font: "" },
   linkStyle: { color: "#8a8a8a", font: "" },
   groups: [
@@ -91,6 +92,7 @@ function clean(data) {
     "general",
     "clock",
     "brandStyle",
+    "dateStyle",
     "groupStyle",
     "linkStyle",
   ])
@@ -110,7 +112,8 @@ function clean(data) {
         ),
       ),
     }));
-  if (!out.general.image.startsWith("data:image/")) out.general.image = "";
+  if (!out.general.image.startsWith("data:image/") && out.general.image !== "assets/brand/librewolf.svg")
+    out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
   out.general.panelShortcut =
     parseShortcut(out.general.panelShortcut) ||
@@ -167,7 +170,7 @@ function tick() {
 function draw() {
   const g = S.general;
   document.querySelector('link[rel="icon"]').href =
-    g.icon === "light" ? "icons/icon-light.svg" : "icons/icon.svg";
+    g.icon === "light" ? "assets/icons/icon-light.svg" : "assets/icons/icon.svg";
   document.body.style.background = g.bg;
   $("brand").hidden = !g.showBrand;
   style($("brand"), S.brandStyle);
@@ -176,7 +179,7 @@ function draw() {
     g.brandText,
   );
   style($("clock"), S.clock);
-  style($("date"), S.clock);
+  style($("date"), S.dateStyle);
   $("groups").replaceChildren(
     ...S.groups.map((group) =>
       el(
@@ -193,10 +196,10 @@ function draw() {
     ),
   );
   $("edit").replaceChildren(
-    "edit ",
-    el("kbd", {
-      textContent: formatShortcut(S.general.panelShortcut),
-    }),
+    "edit",
+    ...(g.showKeys
+      ? [" ", el("kbd", { textContent: formatShortcut(g.panelShortcut) })]
+      : []),
   );
   tick();
 }
@@ -396,8 +399,8 @@ function panel() {
     el(
       "button",
       { className: "close", onclick: toggle, title: "Close", ariaLabel: "Close" },
-      "Close ",
-      el("kbd", { textContent: "Esc" }),
+      "Close",
+      ...(g.showKeys ? [" ", el("kbd", { textContent: "Esc" })] : []),
     ),
     el(
       "datalist",
@@ -439,7 +442,18 @@ function panel() {
     ...look(S.clock),
     el("label", {}, "Timezone", zone),
     field("12-hour", S.clock, "hour12", "checkbox"),
-    field("Show date", S.clock, "date", "checkbox"),
+    field("Show date", S.clock, "date", "checkbox", {
+      after: () => panel(),
+    }),
+    ...(S.clock.date
+      ? [
+          field("Date color", S.dateStyle, "color", "color"),
+          field("Date font", S.dateStyle, "font", "text", {
+            list: "fonts",
+            placeholder: "JetBrains Mono",
+          }),
+        ]
+      : []),
     el("h3", { textContent: "Groups" }),
     ...look(S.groupStyle),
     ...S.groups.map((x, i) =>
@@ -481,7 +495,13 @@ function panel() {
       btn("Import", () => load.click()),
       btn("Reset colors", () =>
         change(() => {
-          for (const p of ["clock", "groupStyle", "linkStyle"])
+          for (const p of [
+            "clock",
+            "brandStyle",
+            "dateStyle",
+            "groupStyle",
+            "linkStyle",
+          ])
             S[p].color = DEFAULTS[p].color;
           g.bg = DEFAULTS.general.bg;
         }),
