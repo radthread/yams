@@ -50,8 +50,6 @@ const el = (tag, props = {}, ...kids) => {
 };
 let S;
 
-// accept only known shapes, so a bad import can't break the page
-
 // panel shortcut: modifiers plus one letter or digit, e.g. "ctrl+alt+e"
 const parseShortcut = (value) => {
   if (typeof value !== "string") return null;
@@ -81,6 +79,7 @@ const matchesShortcut = (e, combo) => {
     !e.metaKey
   );
 };
+// accept only known shapes, so a bad import can't break the page
 function clean(data) {
   const out = structuredClone(DEFAULTS);
   for (const part of [
