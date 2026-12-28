@@ -18,25 +18,25 @@ const DEFAULTS = {
     {
       name: "Social",
       links: [
-        L("Bluesky", "https://bsky.app", "b"),
-        L("Reddit", "https://reddit.com", "r"),
-        L("YouTube", "https://youtube.com", "y"),
+        L("Bluesky", "bsky.app", "b"),
+        L("Reddit", "reddit.com", "r"),
+        L("YouTube", "youtube.com", "y"),
       ],
     },
     {
       name: "Dev",
       links: [
-        L("nixpkgs", "https://search.nixos.org", "n"),
-        L("Arch Wiki", "https://wiki.archlinux.org", "a"),
-        L("GitHub", "https://github.com", "g"),
+        L("nixpkgs", "search.nixos.org", "n"),
+        L("Arch Wiki", "wiki.archlinux.org", "a"),
+        L("GitHub", "github.com", "g"),
       ],
     },
     {
       name: "Read",
       links: [
-        L("Wikipedia", "https://wikipedia.org", "w"),
-        L("Hacker News", "https://news.ycombinator.com", "h"),
-        L("Lobsters", "https://lobste.rs", "l"),
+        L("Wikipedia", "wikipedia.org", "w"),
+        L("Hacker News", "news.ycombinator.com", "h"),
+        L("Lobsters", "lobste.rs", "l"),
       ],
     },
   ],
