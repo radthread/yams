@@ -153,6 +153,12 @@ function draw() {
       ),
     ),
   );
+  $("edit").replaceChildren(
+    "edit ",
+    el("kbd", {
+      textContent: `Alt+${(S.general.panelKey || "e").toUpperCase()}`,
+    }),
+  );
   tick();
 }
 const save = () => {
@@ -292,7 +298,12 @@ function panel() {
     }).click();
 
   $("panel").replaceChildren(
-    btn("Close", toggle),
+    el(
+      "button",
+      { className: "close", onclick: toggle, title: "Close", ariaLabel: "Close" },
+      "Close ",
+      el("kbd", { textContent: "Esc" }),
+    ),
     el(
       "datalist",
       { id: "fonts" },
@@ -440,7 +451,7 @@ const reset = () => {
 addEventListener("keydown", (e) => {
   if (e.altKey && e.key.toLowerCase() === "e") {
     e.preventDefault();
-    if (S && $("panel").hidden) toggle();
+    if (S) toggle();
     return reset();
   }
   if (e.key === "Escape") {
@@ -481,18 +492,23 @@ addEventListener("keydown", (e) => {
 
 (async () => {
   S = clean((await browser.storage.local.get("settings")).settings);
-  // instant shortcuts: reopen the tab so the page, not the address bar, has focus
-  if (S.general.instant && !location.search) {
-    const tab = await browser.tabs.getCurrent();
-    await browser.tabs.create({
-      url: browser.runtime.getURL("index.html?focus"),
-      index: tab.index,
-      windowId: tab.windowId,
-      cookieStoreId: tab.cookieStoreId,
-    });
-    return browser.tabs.remove(tab.id);
-  }
   $("edit").onclick = toggle;
   draw();
   setInterval(tick, 1000);
+  // instant shortcuts: reopen the tab so the page, not the address bar, has focus
+  if (S.general.instant && !location.search) {
+    try {
+      const tab = await browser.tabs.getCurrent();
+      await browser.tabs.create({
+        url: browser.runtime.getURL("index.html?focus"),
+        index: tab.index,
+        windowId: tab.windowId,
+        active: true,
+        openerTabId: tab.id,
+      });
+      await browser.tabs.remove(tab.id);
+    } catch {
+      // reopening failed, keep this tab usable
+    }
+  }
 })();
