@@ -4,11 +4,14 @@
 
 YAMS (Yet Another Minimal Startpage) is a minimal startpage for Firefox. It replaces your new tab and homepage with just a clock and your links, grouped however you want them. Each link can have a keyboard shortcut too, so `g` opens GitHub, `y` opens YouTube, and so on.
 
+![YAMS startpage](assets/previews/preview-01.png)
+
 Some stuff it can do:
 
 - 🕰 Clock with timezone, 12/24 hour, and date if you want it
 - 🔗 Link groups, add/remove/reorder them however you like
-- ⌨️ Shortcuts can be more than one key, like `gh`
+- ⌨️ Shortcuts can be more than one key, like `gh`, and the settings panel has its own shortcut too
+- ⚡ Instant shortcuts can focus the page as soon as a new tab opens, so you can type a shortcut right away
 - 🎨 Change the colors, fonts, background, and the brand text or image
 - 💾 Export and import your settings as JSON
 - 🔒 Everything is stored locally in your browser
@@ -27,13 +30,32 @@ For now you have to load it manually:
 3. Click **Load Temporary Add-on** and pick `manifest.json` from the cloned folder
 4. Open a new tab
 
-Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that. To change things, click **edit** in the bottom right.
+Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that.
+
+To change things, click **edit** in the bottom right or press `Alt+E`.
 
 <br>
 
 ## Contribute
 
 I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one.
+
+<br>
+
+## Todo
+
+- [ ] Add CI/CD
+- [ ] Host it on GitHub Pages for people who use New Tab Override extension
+- [ ] Add a few more screenshots
+- [ ] Set up contribution templates for issues and pull requests
+
+<br>
+
+## Screenshots
+
+![YAMS with the settings panel open](assets/previews/preview-02.png)
+
+![YAMS settings panel](assets/previews/preview-03.png)
 
 <br>
 
