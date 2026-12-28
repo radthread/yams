@@ -8,11 +8,13 @@ const DEFAULTS = {
     bg: "#0e0e0e",
     icon: "dark",
     instant: false,
+    panelKey: "e",
     showKeys: true,
   },
-  clock: { color: "#e6e6e6", font: "", zone: "", hour12: false, date: false },
-  groupStyle: { color: "#e6e6e6", font: "" },
-  linkStyle: { color: "#a0a0a0", font: "" },
+  clock: { color: "#cfcfcf", font: "", zone: "", hour12: false, date: false },
+  brandStyle: { color: "#8a8a8a", font: "" },
+  groupStyle: { color: "#cfcfcf", font: "" },
+  linkStyle: { color: "#8a8a8a", font: "" },
   groups: [
     {
       name: "Social",
@@ -51,7 +53,13 @@ let S;
 // accept only known shapes, so a bad import can't break the page
 function clean(data) {
   const out = structuredClone(DEFAULTS);
-  for (const part of ["general", "clock", "groupStyle", "linkStyle"])
+  for (const part of [
+    "general",
+    "clock",
+    "brandStyle",
+    "groupStyle",
+    "linkStyle",
+  ])
     for (const k in out[part])
       if (typeof data?.[part]?.[k] === typeof out[part][k])
         out[part][k] = data[part][k];
@@ -70,6 +78,9 @@ function clean(data) {
     }));
   if (!out.general.image.startsWith("data:image/")) out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
+  out.general.panelKey = /^[a-z0-9]$/i.test(out.general.panelKey)
+    ? out.general.panelKey.toLowerCase()
+    : "e";
   return out;
 }
 
@@ -122,6 +133,7 @@ function draw() {
     g.icon === "light" ? "icons/icon-light.svg" : "icons/icon.svg";
   document.body.style.background = g.bg;
   $("brand").hidden = !g.showBrand;
+  style($("brand"), S.brandStyle);
   $("brand").replaceChildren(
     ...(g.image ? [el("img", { src: g.image, alt: "" })] : []),
     g.brandText,
@@ -152,7 +164,7 @@ const save = () => {
 
 function field(label, obj, key, type = "text", extra = {}) {
   const box = type === "checkbox";
-  const { list, ...rest } = extra;
+  const { list, after, ...rest } = extra;
   const input = el("input", {
     type,
     ...rest,
@@ -161,6 +173,7 @@ function field(label, obj, key, type = "text", extra = {}) {
   input.oninput = () => {
     obj[key] = box ? input.checked : input.value;
     save();
+    after?.();
   };
   if (list) input.setAttribute("list", list);
   return el("label", {}, label, input);
@@ -290,7 +303,7 @@ function panel() {
       ),
     ),
     el("h3", { textContent: "General" }),
-    field("Show brand", g, "showBrand", "checkbox"),
+    field("Show brand", g, "showBrand", "checkbox", { after: () => panel() }),
     field("Brand text", g, "brandText"),
     el(
       "div",
@@ -299,6 +312,15 @@ function panel() {
       btn("Remove image", () => change(() => (g.image = ""))),
       image,
     ),
+    ...(g.showBrand
+      ? [
+          field("Brand color", S.brandStyle, "color", "color"),
+          field("Brand font", S.brandStyle, "font", "text", {
+            list: "fonts",
+            placeholder: "JetBrains Mono",
+          }),
+        ]
+      : []),
     field("Background", g, "bg", "color"),
     el("label", {}, "Icon", icon),
     field("Instant shortcuts", g, "instant", "checkbox"),
@@ -307,6 +329,19 @@ function panel() {
         "Focus the page on new tabs. Press Ctrl+L to type an address.",
     }),
     field("Show shortcut letters", g, "showKeys", "checkbox"),
+    field("Panel shortcut", g, "panelKey", "text", {
+      maxLength: 1,
+      placeholder: "e",
+      after: () => {
+        if (/^[a-z0-9]$/i.test(g.panelKey)) {
+          g.panelKey = g.panelKey.toLowerCase();
+          save();
+        }
+      },
+    }),
+    el("small", {
+      textContent: "Used with Alt to open the settings panel.",
+    }),
     el("h3", { textContent: "Clock" }),
     ...look(S.clock),
     el("label", {}, "Timezone", zone),
@@ -401,9 +436,9 @@ const reset = () => {
   typed = "";
 };
 addEventListener("keydown", (e) => {
-  if (e.altKey && e.key.toLowerCase() === "e") {
+  if (S && e.altKey && e.key.toLowerCase() === (S.general.panelKey || "e")) {
     e.preventDefault();
-    if (S && $("panel").hidden) toggle();
+    if ($("panel").hidden) toggle();
     return reset();
   }
   if (e.key === "Escape") {
@@ -448,7 +483,7 @@ addEventListener("keydown", (e) => {
   if (S.general.instant && !location.search) {
     const tab = await browser.tabs.getCurrent();
     await browser.tabs.create({
-      url: browser.runtime.getURL("newtab.html?focus"),
+      url: browser.runtime.getURL("index.html?focus"),
       index: tab.index,
       windowId: tab.windowId,
       cookieStoreId: tab.cookieStoreId,
