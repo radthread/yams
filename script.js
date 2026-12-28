@@ -53,11 +53,6 @@ let S;
 // accept only known shapes, so a bad import can't break the page
 
 // panel shortcut: modifiers plus one letter or digit, e.g. "ctrl+alt+e"
-const RESERVED = new Set([
-  "ctrl+d", "ctrl+f", "ctrl+k", "ctrl+l", "ctrl+n", "ctrl+q", "ctrl+r",
-  "ctrl+t", "ctrl+w", "ctrl+shift+n", "ctrl+shift+p", "ctrl+shift+q",
-  "ctrl+shift+t", "ctrl+shift+w",
-]);
 const parseShortcut = (value) => {
   if (typeof value !== "string") return null;
   const parts = value.toLowerCase().split("+");
@@ -69,8 +64,7 @@ const parseShortcut = (value) => {
     (!mods.includes("ctrl") && !mods.includes("alt"))
   )
     return null;
-  const combo = [...mods, key].join("+");
-  return RESERVED.has(combo) ? null : combo;
+  return [...mods, key].join("+");
 };
 const formatShortcut = (combo) =>
   combo
@@ -361,7 +355,6 @@ function panel() {
         .filter(Boolean)
         .join("+"),
     );
-    if (!combo) return reject("Firefox reserves that combination.");
     g.panelShortcut = combo;
     save();
     shortcut.blur();
