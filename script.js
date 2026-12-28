@@ -371,7 +371,7 @@ function panel() {
       btn("Import", () => load.click()),
       btn("Reset colors", () =>
         change(() => {
-          for (const p of ["clock", "brandStyle", "groupStyle", "linkStyle"])
+          for (const p of ["clock", "groupStyle", "linkStyle"])
             S[p].color = DEFAULTS[p].color;
           g.bg = DEFAULTS.general.bg;
         }),
@@ -462,18 +462,22 @@ addEventListener("keydown", (e) => {
 
 (async () => {
   S = clean((await browser.storage.local.get("settings")).settings);
-  // instant shortcuts: reopen the tab so the page, not the address bar, has focus
-  if (S.general.instant && !location.search) {
-    const tab = await browser.tabs.getCurrent();
-    await browser.tabs.create({
-      url: browser.runtime.getURL("index.html?focus"),
-      index: tab.index,
-      windowId: tab.windowId,
-      cookieStoreId: tab.cookieStoreId,
-    });
-    return browser.tabs.remove(tab.id);
-  }
   $("edit").onclick = toggle;
   draw();
   setInterval(tick, 1000);
+  // instant shortcuts: reopen the tab so the page, not the address bar, has focus
+  if (S.general.instant && !location.search) {
+    try {
+      const tab = await browser.tabs.getCurrent();
+      await browser.tabs.create({
+        url: browser.runtime.getURL("index.html?focus"),
+        index: tab.index,
+        windowId: tab.windowId,
+        active: true,
+      });
+      await browser.tabs.remove(tab.id);
+    } catch {
+      // reopening failed, keep this tab usable
+    }
+  }
 })();
