@@ -45,7 +45,7 @@ I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). 
 ## Todo
 
 - [ ] Add CI/CD
-- [ ] Host it on GitHub Pages for people who use a new tab override extension
+- [ ] Host it on GitHub Pages for people who use New Tab Override extension
 - [ ] Add a few more screenshots
 
 <br>
