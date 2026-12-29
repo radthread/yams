@@ -148,6 +148,6 @@ test("style.css is structurally sound", () => {
     (withoutStrings.match(/}/g) || []).length,
     "CSS braces should balance",
   );
-  assert.match(css, /@font-face\s*{[^}]*url\(assets\/fonts\/font\.woff2\)/s);
+  assert.match(cssCode, /@font-face\s*{[^}]*url\(assets\/fonts\/font\.woff2\)/s);
 });
 
