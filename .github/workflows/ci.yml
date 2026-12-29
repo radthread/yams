@@ -8,22 +8,26 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
       - name: Check script syntax
         run: node --check script.js
       - name: Run tests
         run: node --test tests/ci.mjs
+      - name: Build dist
+        uses: ./.github/actions/build-dist
       - name: Lint the extension
-        run: |
-          mkdir dist
-          cp -r manifest.json index.html script.js style.css LICENSE dist/
-          mkdir -p dist/assets
-          cp -r assets/brand assets/fonts assets/icons dist/assets/
-          npx --yes web-ext@10.10.0 lint --source-dir dist
+        run: npx --yes web-ext@10.10.0 lint --source-dir dist --warnings-as-errors

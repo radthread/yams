@@ -49,6 +49,12 @@ test("files referenced by the manifest, page, styles, and script exist", () => {
   }
 });
 
+test("license files that ship with the extension exist", () => {
+  for (const path of ["LICENSE", "assets/fonts/FONT-LICENSE.txt"]) {
+    assert.ok(existsSync(join(root, path)), `missing license file: ${path}`);
+  }
+});
+
 test("the page loads only local code and styles", () => {
   assert.doesNotMatch(html, /<(?:script|link)\b[^>]+\b(?:src|href)="(?:https?:)?\/\//i);
   assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
