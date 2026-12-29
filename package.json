@@ -1,6 +1,7 @@
 {
     "description": "Development tooling for YAMS. The extension itself has no dependencies.",
     "devDependencies": {
+        "acorn": "8.19.2",
         "web-ext": "10.10.0"
     },
     "name": "yams",

@@ -1,3 +1,4 @@
+import { parse } from "acorn";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
@@ -14,9 +15,57 @@ const script = read("script.js");
 // inside a comment does not fail the local-only test.
 const htmlCode = html.replace(/<!--[\s\S]*?-->/g, "");
 const cssCode = css.replace(/\/\*[\s\S]*?\*\//g, "");
-const scriptCode = script
-  .replace(/\/\*[\s\S]*?\*\//g, "")
-  .replace(/^\s*\/\/.*$/gm, "");
+
+// Acorn parses script.js properly, so it knows a trailing comment and a
+// string like "fetch()" from an actual fetch() call. A regex cannot.
+function bannedScriptCalls(source) {
+  const banned = new Set([
+    "eval",
+    "Function",
+    "fetch",
+    "XMLHttpRequest",
+    "importScripts",
+  ]);
+  const calls = [];
+  const tree = parse(source, {
+    ecmaVersion: "latest",
+    sourceType: "script",
+  });
+
+  function visit(node) {
+    if (!node || typeof node.type !== "string") return;
+
+    if (node.type === "CallExpression" || node.type === "NewExpression") {
+      const callee = node.callee;
+      let name;
+      if (callee.type === "Identifier") {
+        name = callee.name;
+      } else if (
+        callee.type === "MemberExpression" &&
+        callee.property.type === "Identifier"
+      ) {
+        name = callee.property.name;
+      } else if (
+        callee.type === "MemberExpression" &&
+        callee.property.type === "Literal"
+      ) {
+        name = callee.property.value;
+      }
+      if (banned.has(name)) calls.push(name);
+    }
+
+    for (const value of Object.values(node)) {
+      if (Array.isArray(value)) {
+        for (const child of value) visit(child);
+      } else if (value && typeof value === "object") {
+        visit(value);
+      }
+    }
+  }
+
+  visit(tree);
+  return calls;
+}
 
 function localRefs(text, pattern) {
   return [...text.matchAll(pattern)]
@@ -67,7 +116,7 @@ test("the page loads only local code and styles", () => {
   assert.doesNotMatch(htmlCode, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
   assert.doesNotMatch(htmlCode, /\son[a-z]+\s*=/i);
   assert.doesNotMatch(cssCode, /url\(\s*['"]?(?:https?:)?\/\//i);
-  assert.doesNotMatch(scriptCode, /\b(?:eval|Function|fetch|XMLHttpRequest|importScripts)\s*\(/);
+  assert.deepEqual(bannedScriptCalls(script), []);
 });
 
 test("index.html keeps the elements script.js expects", () => {
