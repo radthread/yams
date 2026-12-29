@@ -1,14 +1,15 @@
 {
-    "description": "Development tooling for YAMS. The extension itself has no dependencies.",
-    "devDependencies": {
-        "acorn": "8.19.2",
-        "web-ext": "10.10.0"
-    },
-    "name": "yams",
-    "private": true,
-    "scripts": {
-        "lint": "web-ext lint --source-dir dist --warnings-as-errors",
-        "test": "node --test tests/ci.test.mjs"
-    },
-    "version": "1.0.0"
+  "name": "yams",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Development tooling for YAMS. The extension itself has no dependencies.",
+  "scripts": {
+    "test": "node --test tests/ci.test.mjs",
+    "test:dist": "node --test tests/dist.test.mjs",
+    "lint": "web-ext lint --source-dir dist --warnings-as-errors"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "web-ext": "10.10.0"
+  }
 }

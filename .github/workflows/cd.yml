@@ -36,6 +36,8 @@ jobs:
         run: node --test tests/ci.test.mjs
       - name: Build dist
         uses: ./.github/actions/build-dist
+      - name: Check dist contents
+        run: node --test tests/dist.test.mjs
       - name: Lint and build the Firefox Add-ons zip
         run: |
           npx web-ext lint --source-dir dist --warnings-as-errors
