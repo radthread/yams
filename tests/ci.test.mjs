@@ -25,6 +25,11 @@ function bannedScriptCalls(source) {
     "fetch",
     "XMLHttpRequest",
     "importScripts",
+    "WebSocket",
+    "EventSource",
+    "Worker",
+    "SharedWorker",
+    "sendBeacon",
   ]);
   const calls = [];
   const tree = parse(source, {
@@ -34,6 +39,8 @@ function bannedScriptCalls(source) {
 
   function visit(node) {
     if (!node || typeof node.type !== "string") return;
+
+    if (node.type === "ImportExpression") calls.push("import()");
 
     if (node.type === "CallExpression" || node.type === "NewExpression") {
       const callee = node.callee;
