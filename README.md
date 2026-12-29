@@ -47,7 +47,7 @@ Changing a property that already exists is fine. If the edit button color can't 
 - Widgets
 - Auto backup
 
-Adding an option to turn it off doesn't change that. The code still has to be maintained either way.
+Adding an option to turn it off doesn't change that. The page would stay minimal, but the settings wouldn't, and minimal applies to both.
 
 If you want that kind of control over how the page looks, your browser's `userContent.css` can restyle it however you like, without YAMS having to carry those settings.
 
