@@ -7,6 +7,7 @@ const DEFAULTS = {
     image: "assets/brand/librewolf.svg",
     bg: "#0e0e0e",
     icon: "dark",
+    title: "New Tab",
     instant: false,
     panelShortcut: "alt+e",
     showKeys: true,
@@ -115,6 +116,8 @@ function clean(data) {
   if (!out.general.image.startsWith("data:image/") && out.general.image !== "assets/brand/librewolf.svg")
     out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
+  if (!["New Tab", "new tab"].includes(out.general.title))
+    out.general.title = "New Tab";
   out.general.panelShortcut =
     parseShortcut(out.general.panelShortcut) ||
     (/^[a-z0-9]$/i.test(out.general.panelKey)
@@ -172,6 +175,7 @@ function draw() {
   document.querySelector('link[rel="icon"]').href =
     g.icon === "light" ? "assets/icons/icon-light.svg" : "assets/icons/icon.svg";
   document.body.style.background = g.bg;
+  document.title = g.title;
   $("brand").hidden = !g.showBrand;
   style($("brand"), S.brandStyle);
   $("brand").replaceChildren(
@@ -310,6 +314,17 @@ function panel() {
     g.icon = icon.value;
     save();
   };
+  const title = el(
+    "select",
+    {},
+    el("option", { value: "New Tab", textContent: "New Tab" }),
+    el("option", { value: "new tab", textContent: "new tab" }),
+  );
+  title.value = g.title;
+  title.onchange = () => {
+    g.title = title.value;
+    save();
+  };
 
   const shortcutNote = el("small", {
     textContent: "Click, then press the keys. Needs Ctrl or Alt.",
@@ -431,6 +446,7 @@ function panel() {
       : []),
     field("Background", g, "bg", "color"),
     el("label", {}, "Icon", icon),
+    el("label", {}, "Tab title", title),
     field("Instant shortcuts", g, "instant", "checkbox"),
     el("small", {
       textContent:
