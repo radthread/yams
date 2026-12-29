@@ -48,7 +48,7 @@ Everything stays local too. No network requests, and no permissions beyond stora
 
 ## Contribute
 
-I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one. For feature requests, please check the [Philosophy](#philosophy) section first so we don't waste each other's time.
+I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one. For feature requests, please check the [Philosophy](#philosophy) section first, it explains what fits YAMS and what doesn't.
 
 <br>
 
