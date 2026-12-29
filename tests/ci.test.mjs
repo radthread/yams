@@ -155,14 +155,22 @@ test("index.html keeps the elements script.js expects", () => {
   assert.match(html, /<meta charset="utf-8"\s*\/?>/i);
   assert.match(html, /<title>[^<]+<\/title>/i);
 
-  const ids = [...htmlCode.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  const ids = [...htmlCode.matchAll(/\bid=(?:\"([^\"]+)\"|'([^']+)'|([^\s>]+))/g)].map(
+    (match) => match[1] ?? match[2] ?? match[3],
+  );
   const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
   assert.deepEqual(duplicates, [], `duplicate element ids: ${duplicates.join(", ")}`);
   for (const id of ["brand", "clock", "date", "groups", "edit", "panel"]) {
     assert.ok(ids.includes(id), `missing #${id}`);
   }
-  assert.equal((htmlCode.match(/<script\b[^>]*\bsrc="script\.js"/g) || []).length, 1);
-  assert.equal((htmlCode.match(/<link\b[^>]*\bhref="style\.css"/g) || []).length, 1);
+  assert.equal(
+    (htmlCode.match(/<script\b[^>]*\bsrc=["']?script\.js["']?(?=[\s>])/g) || []).length,
+    1,
+  );
+  assert.equal(
+    (htmlCode.match(/<link\b[^>]*\bhref=["']?style\.css["']?(?=[\s>])/g) || []).length,
+    1,
+  );
 });
 
 test("style.css is structurally sound", () => {
