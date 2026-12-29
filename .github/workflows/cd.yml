@@ -15,6 +15,14 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Check the tag matches the manifest version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(node -p "require('./manifest.json').version")"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
       - name: Run tests
         run: node --test tests/ci.mjs
       - name: Build the Firefox Add-ons zip
@@ -23,7 +31,7 @@ jobs:
           cp -r manifest.json index.html script.js style.css LICENSE dist/
           mkdir -p dist/assets
           cp -r assets/brand assets/fonts assets/icons dist/assets/
-          npx --yes web-ext lint --source-dir dist
+          npx --yes web-ext@10.10.0 lint --source-dir dist
           cd dist && zip -r "../yams-${GITHUB_REF_NAME#v}-firefox.zip" . && cd ..
       - name: Build the full zip
         run: |

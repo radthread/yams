@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -23,4 +26,4 @@ jobs:
           cp -r manifest.json index.html script.js style.css LICENSE dist/
           mkdir -p dist/assets
           cp -r assets/brand assets/fonts assets/icons dist/assets/
-          npx --yes web-ext lint --source-dir dist
+          npx --yes web-ext@10.10.0 lint --source-dir dist
