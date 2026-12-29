@@ -40,7 +40,7 @@ To change things, click **edit** in the bottom right or press `Alt+E`.
 
 YAMS is minimal on purpose. The page exists to show you the time and get you to your links, then get out of the way. A feature fits here if it helps with that. If it gives you a reason to stay on the new tab, it probably doesn't.
 
-Changing a property that already exists is fine. If the edit button color can't be changed and you want to fix that, go ahead. Adding a new kind of customization is where it stops: no gradient or image backgrounds, no font size, margin, or padding settings, no widgets, no auto backup. Hiding something behind a setting doesn't make it minimal either, the code and the maintenance are still there. If you want that kind of control over how the page looks, a userstyle extension like Stylus can restyle it however you like, without YAMS having to carry those settings.
+Changing a property that already exists is fine. If the edit button color can't be changed and you want to fix that, go ahead. Adding a new kind of customization is where it stops: no gradient or image backgrounds, no font size, margin, or padding settings, no widgets, no auto backup. Hiding something behind a setting doesn't make it minimal either, the code and the maintenance are still there. If you want that kind of control over how the page looks, your browser's `userContent.css` can restyle it however you like, without YAMS having to carry those settings.
 
 Everything stays local too. No network requests, and no permissions beyond storage.
 
