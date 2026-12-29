@@ -47,6 +47,8 @@ I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). 
 - [ ] Host it on GitHub Pages for people who use New Tab Override extension
 - [ ] Publish to Firefox Add-ons from CD
 - [ ] Add build attestations and enable immutable releases
+- [ ] Add checksums to release assets
+- [ ] Publish to other browser extension stores
 
 <br>
 
