@@ -1,4 +1,3 @@
-
 <p align="center"><img src="assets/icons/icon.svg" width="128" alt="YAMS icon" /></p>
 
 <h1 align="center">YAMS</h1>
