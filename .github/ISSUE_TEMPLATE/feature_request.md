@@ -5,8 +5,6 @@ title: "[Feature]: "
 labels: enhancement
 ---
 
-<!-- The comments like this one are guidance. You can delete them once you have read them, and they will not show in the submitted issue either way. -->
-
 <!--
   YAMS aims to stay minimal, so please read the Philosophy section in
   the README first: https://github.com/radwire/yams#philosophy

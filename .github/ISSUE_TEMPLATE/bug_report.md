@@ -5,8 +5,6 @@ title: "[Bug]: "
 labels: bug
 ---
 
-<!-- The comments like this one are guidance. You can delete them once you have read them, and they will not show in the submitted issue either way. -->
-
 ## Information
 
 - Browser and version: <!-- Firefox, LibreWolf, Zen, or another Firefox-based browser, e.g. LibreWolf 146.0 -->
