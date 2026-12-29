@@ -1,0 +1,13 @@
+{
+    "description": "Development tooling for YAMS. The extension itself has no dependencies.",
+    "devDependencies": {
+        "web-ext": "10.10.0"
+    },
+    "name": "yams",
+    "private": true,
+    "scripts": {
+        "lint": "web-ext lint --source-dir dist --warnings-as-errors",
+        "test": "node --test tests/ci.test.mjs"
+    },
+    "version": "1.0.0"
+}
