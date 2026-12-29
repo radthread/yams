@@ -76,7 +76,7 @@ function bannedScriptCalls(source) {
 
 function localRefs(text, pattern) {
   return [...text.matchAll(pattern)]
-    .map((match) => match[1].trim().replace(/^['"]|['"]$/g, ""))
+    .map((match) => (match[1] ?? match[2] ?? match[3]).trim().replace(/^['"]|['"]$/g, ""))
     .filter((ref) => ref && !/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(ref))
     .map((ref) => normalize(ref.split(/[?#]/)[0]));
 }
@@ -88,6 +88,12 @@ function scriptAssetRefs(source) {
     if (!node || typeof node.type !== "string") return;
     if (node.type === "Literal" && typeof node.value === "string" && node.value.startsWith("assets/"))
       refs.push(node.value);
+    if (
+      node.type === "TemplateLiteral" &&
+      node.expressions.length === 0 &&
+      node.quasis[0].value.cooked.startsWith("assets/")
+    )
+      refs.push(node.quasis[0].value.cooked);
     for (const value of Object.values(node)) {
       if (Array.isArray(value)) for (const child of value) visit(child);
       else if (value && typeof value === "object") visit(value);
@@ -118,8 +124,9 @@ test("files referenced by the manifest, page, styles, and script exist", () => {
     ...Object.values(manifest.icons),
     manifest.chrome_url_overrides.newtab,
     manifest.chrome_settings_overrides.homepage,
-    ...localRefs(htmlCode, /\b(?:href|src)="([^"]+)"/g),
+    ...localRefs(htmlCode, /\b(?:href|src)=(?:\"([^\"]+)\"|'([^']+)'|([^\s>]+))/g),
     ...localRefs(cssCode, /url\(([^)]+)\)/g),
+    ...localRefs(cssCode, /@import\s+["']([^"']+)["']/g),
     ...scriptAssetRefs(script),
   ]);
 
@@ -135,10 +142,11 @@ test("license files that ship with the extension exist", () => {
 });
 
 test("the page loads only local code and styles", () => {
-  assert.doesNotMatch(htmlCode, /<(?:script|link)\b[^>]+\b(?:src|href)="(?:https?:)?\/\//i);
+  assert.doesNotMatch(htmlCode, /<(?:script|link)\b[^>]+\b(?:src|href)=["']?(?:https?:)?\/\//i);
   assert.doesNotMatch(htmlCode, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
   assert.doesNotMatch(htmlCode, /\son[a-z]+\s*=/i);
   assert.doesNotMatch(cssCode, /url\(\s*['"]?(?:https?:)?\/\//i);
+  assert.doesNotMatch(cssCode, /@import\s+(?:url\()?\s*['"]?(?:https?:)?\/\//i);
   assert.deepEqual(bannedScriptCalls(script), []);
 });
 
