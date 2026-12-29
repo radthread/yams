@@ -132,7 +132,8 @@ test("index.html keeps the elements script.js expects", () => {
   assert.match(html, /<title>[^<]+<\/title>/i);
 
   const ids = [...htmlCode.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(new Set(ids).size, ids.length, "element ids should be unique");
+  const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+  assert.deepEqual(duplicates, [], `duplicate element ids: ${duplicates.join(", ")}`);
   for (const id of ["brand", "clock", "date", "groups", "edit", "panel"]) {
     assert.ok(ids.includes(id), `missing #${id}`);
   }
