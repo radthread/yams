@@ -81,6 +81,22 @@ function localRefs(text, pattern) {
     .map((ref) => normalize(ref.split(/[?#]/)[0]));
 }
 
+function scriptAssetRefs(source) {
+  const refs = [];
+  const tree = parse(source, { ecmaVersion: "latest", sourceType: "script" });
+  function visit(node) {
+    if (!node || typeof node.type !== "string") return;
+    if (node.type === "Literal" && typeof node.value === "string" && node.value.startsWith("assets/"))
+      refs.push(node.value);
+    for (const value of Object.values(node)) {
+      if (Array.isArray(value)) for (const child of value) visit(child);
+      else if (value && typeof value === "object") visit(value);
+    }
+  }
+  visit(tree);
+  return refs;
+}
+
 test("manifest has the required Firefox fields", () => {
   assert.equal(manifest.manifest_version, 3);
   assert.match(manifest.name, /\S/);
@@ -102,9 +118,9 @@ test("files referenced by the manifest, page, styles, and script exist", () => {
     ...Object.values(manifest.icons),
     manifest.chrome_url_overrides.newtab,
     manifest.chrome_settings_overrides.homepage,
-    ...localRefs(html, /\b(?:href|src)="([^"]+)"/g),
-    ...localRefs(css, /url\(([^)]+)\)/g),
-    ...localRefs(script, /"(assets\/[^"]+)"/g),
+    ...localRefs(htmlCode, /\b(?:href|src)="([^"]+)"/g),
+    ...localRefs(cssCode, /url\(([^)]+)\)/g),
+    ...scriptAssetRefs(script),
   ]);
 
   for (const ref of refs) {
