@@ -35,7 +35,7 @@ jobs:
           cd dist && zip -r "../yams-${GITHUB_REF_NAME#v}-firefox.zip" . && cd ..
       - name: Build the full zip
         run: |
-          zip -r "yams-${GITHUB_REF_NAME#v}.zip" . -x ".git/*" "dist/*" "yams-*.zip"
+          zip -r "yams-${GITHUB_REF_NAME#v}.zip" . -x ".git/*" ".github/*" "dist/*" "yams-*.zip"
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
