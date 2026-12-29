@@ -90,7 +90,7 @@ test("manifest has the required Firefox fields", () => {
   assert.equal(manifest.host_permissions, undefined);
   assert.equal(manifest.chrome_url_overrides.newtab, "index.html");
   assert.equal(manifest.chrome_settings_overrides.homepage, "index.html");
-  assert.match(manifest.browser_specific_settings.gecko.id, /@/);
+  assert.equal(manifest.browser_specific_settings.gecko.id, "yams@radwire");
   assert.deepEqual(
     manifest.browser_specific_settings.gecko.data_collection_permissions.required,
     ["none"],
