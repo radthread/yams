@@ -235,6 +235,7 @@ function field(label, obj, key, type = "text", extra = {}) {
   const { list, after, ...rest } = extra;
   const input = el("input", {
     type,
+    ariaLabel: label,
     ...rest,
     [box ? "checked" : "value"]: obj[key],
   });
@@ -309,10 +310,20 @@ function flagKeys() {
 
 function panel() {
   const g = S.general,
-    top = $("panel").scrollTop;
+    top = $("panel").scrollTop,
+    focused = document.activeElement,
+    focusLabel =
+      focused && $("panel").contains(focused)
+        ? focused.getAttribute("aria-label")
+        : null,
+    focusIndex = focusLabel
+      ? [...$("panel").querySelectorAll("[aria-label]")]
+          .filter((e) => e.getAttribute("aria-label") === focusLabel)
+          .indexOf(focused)
+      : -1;
   const zone = el(
     "select",
-    {},
+    { ariaLabel: "Timezone" },
     el("option", { value: "", textContent: "System" }),
     ...Intl.supportedValuesOf("timeZone").map((z) =>
       el("option", { value: z, textContent: z }),
@@ -325,7 +336,7 @@ function panel() {
   };
   const icon = el(
     "select",
-    {},
+    { ariaLabel: "Icon" },
     el("option", { value: "dark", textContent: "Dark" }),
     el("option", { value: "light", textContent: "Light" }),
   );
@@ -336,7 +347,7 @@ function panel() {
   };
   const title = el(
     "select",
-    {},
+    { ariaLabel: "Tab title" },
     el("option", { value: "New Tab", textContent: "New Tab" }),
     el("option", { value: "new tab", textContent: "new tab" }),
   );
@@ -351,6 +362,7 @@ function panel() {
   });
   const shortcut = el("input", {
     type: "text",
+    ariaLabel: "Panel shortcut",
     readOnly: true,
     value: formatShortcut(g.panelShortcut),
   });
@@ -579,6 +591,10 @@ function panel() {
     .forEach((i) => (i.maxLength = 3));
   flagKeys();
   $("panel").scrollTop = top;
+  if (focusLabel)
+    [...$("panel").querySelectorAll("[aria-label]")]
+      .filter((e) => e.getAttribute("aria-label") === focusLabel)
+      [focusIndex]?.focus();
 }
 function toggle() {
   const open = $("panel").hidden;
