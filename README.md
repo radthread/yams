@@ -34,7 +34,7 @@ For now you have to load it manually:
 
 Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that.
 
-To change things, click **edit** in the bottom right or press `Alt+E`.
+To change things, click **edit** in the bottom right or press `Alt+,`.
 
 <br>
 
