@@ -6,6 +6,9 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
+  artifact-metadata: write
 
 concurrency:
   group: cd-${{ github.ref }}
@@ -47,6 +50,10 @@ jobs:
           zip -r "yams-${GITHUB_REF_NAME#v}.zip" . -x ".git/*" ".github/*" "dist/*" "node_modules/*" "yams-*.zip"
       - name: Generate checksums
         run: sha256sum yams-*.zip > SHA256SUMS.txt
+      - name: Attest the release zips
+        uses: actions/attest@v4
+        with:
+          subject-path: "yams-*.zip"
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
