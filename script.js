@@ -9,7 +9,7 @@ const DEFAULTS = {
     icon: "dark",
     title: "New Tab",
     instant: false,
-    panelShortcut: "alt+e",
+    panelShortcut: "alt+,",
     showKeys: true,
   },
   clock: { color: "#cfcfcf", font: "", zone: "", hour12: false, date: false },
@@ -58,7 +58,7 @@ const parseShortcut = (value) => {
   const key = parts.pop();
   const mods = ["ctrl", "alt", "shift"].filter((m) => parts.includes(m));
   if (
-    !/^[a-z0-9]$/.test(key) ||
+    !/^[a-z0-9,.\/;\'\[\]\\`=-]$/.test(key) ||
     parts.length !== mods.length ||
     (!mods.includes("ctrl") && !mods.includes("alt"))
   )
@@ -119,7 +119,7 @@ function clean(data) {
   )
     out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
-  out.general.panelShortcut = parseShortcut(out.general.panelShortcut) || "alt+e";
+  out.general.panelShortcut = parseShortcut(out.general.panelShortcut) || "alt+,";
   for (const part of ["general", "clock", "brandStyle", "dateStyle", "groupStyle", "linkStyle"]) {
     const key = part === "general" ? "bg" : "color";
     if (/^#[0-9a-f]{3}$/i.test(out[part][key]))

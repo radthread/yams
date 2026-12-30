@@ -20,7 +20,7 @@ labels: bug
   Example:
 
   1. Open a new tab
-  2. Press Alt+E
+  2. Press Alt+,
   3. Observe unexpected behaviour
 -->
 
