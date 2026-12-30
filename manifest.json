@@ -4,15 +4,18 @@
   "version": "1.0",
   "description": "A quiet start page with a clock, your links and keyboard shortcuts.",
   "icons": {
-    "16": "assets/icons/icon.svg",
-    "32": "assets/icons/icon.svg",
-    "48": "assets/icons/icon.svg",
-    "96": "assets/icons/icon.svg",
-    "128": "assets/icons/icon.svg"
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "96": "assets/icons/icon-96.png",
+    "128": "assets/icons/icon-128.png"
   },
   "permissions": ["storage"],
   "chrome_url_overrides": { "newtab": "index.html" },
   "chrome_settings_overrides": { "homepage": "index.html" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "yams@radwire",
