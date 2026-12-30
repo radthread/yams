@@ -122,6 +122,9 @@ function clean(data) {
   out.general.panelShortcut = parseShortcut(out.general.panelShortcut) || "alt+e";
   for (const part of ["general", "clock", "brandStyle", "dateStyle", "groupStyle", "linkStyle"]) {
     const key = part === "general" ? "bg" : "color";
+    if (/^#[0-9a-f]{3}$/i.test(out[part][key]))
+      out[part][key] =
+        "#" + [...out[part][key].slice(1)].map((c) => c + c).join("");
     if (!/^#[0-9a-f]{6}$/i.test(out[part][key]))
       out[part][key] = DEFAULTS[part][key];
   }
