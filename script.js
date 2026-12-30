@@ -186,6 +186,8 @@ function draw() {
   document.querySelector('link[rel="icon"]').href =
     g.icon === "light" ? "assets/icons/icon-light.svg" : "assets/icons/icon.svg";
   document.body.style.background = g.bg;
+  document.documentElement.style.colorScheme =
+    parseInt(g.bg.slice(1), 16) > 0x888888 ? "light" : "dark";
   document.title = g.title;
   $("brand").hidden = !g.showBrand;
   style($("brand"), S.brandStyle);
