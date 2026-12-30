@@ -233,18 +233,18 @@ const store =
         set: async (v) => localStorage.setItem("settings", JSON.stringify(v)),
       };
 let saveWarned = false;
-const save = () => {
+const save = async () => {
   draw();
-  Promise.resolve()
-    .then(() => store.set(S))
-    .catch(() => {
-      if (!saveWarned) {
-        saveWarned = true;
-        alert(
-          "Settings could not be saved. Storage may be full, try a smaller brand image.",
-        );
-      }
-    });
+  try {
+    await store.set(S);
+  } catch {
+    if (!saveWarned) {
+      saveWarned = true;
+      alert(
+        "Settings could not be saved. Storage may be full, try a smaller brand image.",
+      );
+    }
+  }
 };
 
 function field(label, obj, key, type = "text", extra = {}) {
