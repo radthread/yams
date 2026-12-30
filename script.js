@@ -221,11 +221,22 @@ function draw() {
   );
   tick();
 }
+// extension storage when available, localStorage on the web version
+const store =
+  typeof browser !== "undefined" && browser.storage?.local
+    ? {
+        get: async () => (await browser.storage.local.get("settings")).settings,
+        set: (v) => browser.storage.local.set({ settings: v }),
+      }
+    : {
+        get: async () => JSON.parse(localStorage.getItem("settings")),
+        set: async (v) => localStorage.setItem("settings", JSON.stringify(v)),
+      };
 let saveWarned = false;
 const save = () => {
   draw();
   Promise.resolve()
-    .then(() => browser.storage.local.set({ settings: S }))
+    .then(() => store.set(S))
     .catch(() => {
       if (!saveWarned) {
         saveWarned = true;
@@ -487,11 +498,15 @@ function panel() {
     el("label", {}, "Icon", icon),
     el("label", {}, "Tab title", title),
     el("h3", { textContent: "Shortcuts" }),
-    field("Instant shortcuts", g, "instant", "checkbox"),
-    el("small", {
-      textContent:
-        "Focus the page on new tabs. Press Ctrl+L to type an address.",
-    }),
+    ...(typeof browser !== "undefined" && browser.tabs
+      ? [
+          field("Instant shortcuts", g, "instant", "checkbox"),
+          el("small", {
+            textContent:
+              "Focus the page on new tabs. Press Ctrl+L to type an address.",
+          }),
+        ]
+      : []),
     field("Show shortcut letters", g, "showKeys", "checkbox", {
       after: () => panel(),
     }),
@@ -664,7 +679,7 @@ addEventListener("keydown", (e) => {
 
 (async () => {
   try {
-    S = clean((await browser.storage.local.get("settings")).settings);
+    S = clean(await store.get());
   } catch {
     S = clean(undefined);
   }
