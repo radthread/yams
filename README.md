@@ -23,6 +23,10 @@ Some stuff it can do:
 
 Coming to Firefox Add-ons soon.
 
+You can also use the web version at [radwire.github.io/yams](https://radwire.github.io/yams/). It works in any browser and stores settings in local storage. Set it as your homepage, or point a new tab extension at it, like [New Tab Override](https://addons.mozilla.org/firefox/addon/new-tab-override/) for Firefox or [New Tab Redirect](https://chromewebstore.google.com/detail/new-tab-redirect/gjhaadblnhgegfaegeekjlhaciebchfk) for Chrome.
+
+**Note:** Instant shortcuts only work in the Firefox extension.
+
 For now you have to load it manually:
 
 1. Clone the repo: `git clone https://github.com/radwire/yams.git`
