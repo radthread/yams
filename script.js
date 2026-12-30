@@ -125,7 +125,11 @@ function clean(data) {
     if (!/^#[0-9a-f]{6}$/i.test(out[part][key]))
       out[part][key] = DEFAULTS[part][key];
   }
-  if (out.clock.zone && !Intl.supportedValuesOf("timeZone").includes(out.clock.zone))
+  if (
+    out.clock.zone &&
+    out.clock.zone !== "UTC" &&
+    !Intl.supportedValuesOf("timeZone").includes(out.clock.zone)
+  )
     out.clock.zone = "";
   return out;
 }
@@ -214,12 +218,16 @@ function draw() {
 let saveWarned = false;
 const save = () => {
   draw();
-  browser.storage.local.set({ settings: S }).catch(() => {
-    if (!saveWarned) {
-      saveWarned = true;
-      alert("Settings could not be saved. Storage may be full, try a smaller brand image.");
-    }
-  });
+  Promise.resolve()
+    .then(() => browser.storage.local.set({ settings: S }))
+    .catch(() => {
+      if (!saveWarned) {
+        saveWarned = true;
+        alert(
+          "Settings could not be saved. Storage may be full, try a smaller brand image.",
+        );
+      }
+    });
 };
 
 function field(label, obj, key, type = "text", extra = {}) {

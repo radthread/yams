@@ -68,7 +68,7 @@ kbd {
   font:
     12px JBM,
     monospace;
-  opacity: 0.65;
+  opacity: 0.85;
   margin-left: 8px;
 }
 #edit {
@@ -85,7 +85,7 @@ select {
     monospace;
   color: #e6e6e6;
   background: #1a1a1a;
-  border: 1px solid #4d4d4d;
+  border: 1px solid #6b6b6b;
   padding: 4px 6px;
   min-width: 0;
 }
