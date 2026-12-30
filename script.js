@@ -445,6 +445,7 @@ function panel() {
     field("Background", g, "bg", "color"),
     el("label", {}, "Icon", icon),
     el("label", {}, "Tab title", title),
+    el("h3", { textContent: "Shortcuts" }),
     field("Instant shortcuts", g, "instant", "checkbox"),
     el("small", {
       textContent:
