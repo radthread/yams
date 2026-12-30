@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>New Tab</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
     <link rel="stylesheet" href="style.css" />
@@ -13,8 +14,8 @@
       <div id="date"></div>
       <div id="groups"></div>
     </main>
-    <button id="edit">edit</button>
-    <aside id="panel" hidden></aside>
+    <button id="edit" aria-expanded="false" aria-controls="panel">edit</button>
+    <aside id="panel" aria-label="Settings" hidden></aside>
     <script src="script.js"></script>
   </body>
 </html>
