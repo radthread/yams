@@ -36,9 +36,30 @@ To change things, click **edit** in the bottom right or press `Alt+E`.
 
 <br>
 
+## Philosophy
+
+YAMS is minimal on purpose. The page exists to show you the time and get you to your links, then get out of the way. A feature fits here if it helps with that. If it gives you a reason to stay on the new tab, it probably doesn't.
+
+Changing a property that already exists is fine. If the edit button color can't be changed and you want to fix that, go ahead. Adding a new kind of customization is where it stops. Things that don't fit here:
+
+- Gradient or image backgrounds
+- Font size, margin, or padding settings
+- Widgets
+- Auto backup
+- A music player
+- Per-link or per-group colors
+
+Adding an option to turn it off doesn't change that. The page would stay minimal, but the settings wouldn't, and minimal applies to both.
+
+If you want that kind of control over how the page looks, your browser's `userContent.css` can restyle it however you like, without YAMS having to carry those settings.
+
+Everything stays local too. No network requests, and no permissions beyond storage.
+
+<br>
+
 ## Contribute
 
-I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one.
+I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). If something's broken or you have an idea, just open one. For feature requests, please check the [Philosophy](#philosophy) section first, it explains what fits YAMS and what doesn't.
 
 <br>
 
