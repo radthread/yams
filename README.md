@@ -46,6 +46,8 @@ Changing a property that already exists is fine. If the edit button color can't 
 - Font size, margin, or padding settings
 - Widgets
 - Auto backup
+- A music player
+- Per-link or per-group colors
 
 Adding an option to turn it off doesn't change that. The page would stay minimal, but the settings wouldn't, and minimal applies to both.
 
