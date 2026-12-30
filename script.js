@@ -116,8 +116,6 @@ function clean(data) {
   if (!out.general.image.startsWith("data:image/") && out.general.image !== "assets/brand/librewolf.svg")
     out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
-  if (!["New Tab", "new tab"].includes(out.general.title))
-    out.general.title = "New Tab";
   out.general.panelShortcut =
     parseShortcut(out.general.panelShortcut) ||
     (/^[a-z0-9]$/i.test(out.general.panelKey)
