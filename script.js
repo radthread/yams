@@ -52,7 +52,6 @@ const el = (tag, props = {}, ...kids) => {
 };
 let S;
 
-// panel shortcut: modifiers plus one letter or digit, e.g. "ctrl+alt+e"
 const parseShortcut = (value) => {
   if (typeof value !== "string") return null;
   const parts = value.toLowerCase().split("+");
@@ -113,19 +112,33 @@ function clean(data) {
         ),
       ),
     }));
-  if (!out.general.image.startsWith("data:image/") && out.general.image !== "assets/brand/librewolf.svg")
+  if (
+    (!out.general.image.startsWith("data:image/") &&
+      out.general.image !== "assets/brand/librewolf.svg") ||
+    out.general.image.length > 1.4e6
+  )
     out.general.image = "";
   if (!["dark", "light"].includes(out.general.icon)) out.general.icon = "dark";
-  out.general.panelShortcut =
-    parseShortcut(out.general.panelShortcut) ||
-    (/^[a-z0-9]$/i.test(out.general.panelKey)
-      ? "alt+" + out.general.panelKey.toLowerCase()
-      : "alt+e");
-  delete out.general.panelKey;
+  out.general.panelShortcut = parseShortcut(out.general.panelShortcut) || "alt+e";
+  for (const part of ["general", "clock", "brandStyle", "dateStyle", "groupStyle", "linkStyle"]) {
+    const key = part === "general" ? "bg" : "color";
+    if (/^#[0-9a-f]{3}$/i.test(out[part][key]))
+      out[part][key] =
+        "#" + [...out[part][key].slice(1)].map((c) => c + c).join("");
+    if (!/^#[0-9a-f]{6}$/i.test(out[part][key]))
+      out[part][key] = DEFAULTS[part][key];
+  }
+  if (
+    out.clock.zone &&
+    out.clock.zone !== "UTC" &&
+    !Intl.supportedValuesOf("timeZone").includes(out.clock.zone)
+  )
+    out.clock.zone = "";
   return out;
 }
 
 const href = (url) => {
+  url = url.trim();
   try {
     const u = new URL(url.includes("://") ? url : "https://" + url);
     return /^https?:$/.test(u.protocol) ? u.href : "";
@@ -173,6 +186,9 @@ function draw() {
   document.querySelector('link[rel="icon"]').href =
     g.icon === "light" ? "assets/icons/icon-light.svg" : "assets/icons/icon.svg";
   document.body.style.background = g.bg;
+  const [r, gr, b] = [1, 3, 5].map((i) => parseInt(g.bg.slice(i, i + 2), 16));
+  document.documentElement.style.colorScheme =
+    0.299 * r + 0.587 * gr + 0.114 * b > 128 ? "light" : "dark";
   document.title = g.title;
   $("brand").hidden = !g.showBrand;
   style($("brand"), S.brandStyle);
@@ -205,9 +221,19 @@ function draw() {
   );
   tick();
 }
+let saveWarned = false;
 const save = () => {
   draw();
-  browser.storage.local.set({ settings: S });
+  Promise.resolve()
+    .then(() => browser.storage.local.set({ settings: S }))
+    .catch(() => {
+      if (!saveWarned) {
+        saveWarned = true;
+        alert(
+          "Settings could not be saved. Storage may be full, try a smaller brand image.",
+        );
+      }
+    });
 };
 
 function field(label, obj, key, type = "text", extra = {}) {
@@ -215,6 +241,7 @@ function field(label, obj, key, type = "text", extra = {}) {
   const { list, after, ...rest } = extra;
   const input = el("input", {
     type,
+    ariaLabel: label,
     ...rest,
     [box ? "checked" : "value"]: obj[key],
   });
@@ -233,7 +260,7 @@ const change = (fn) => {
   save();
   panel();
 };
-const moves = (list, i) =>
+const moves = (list, i, name) =>
   [
     ["↑", -1, "Move up"],
     ["↓", 1, "Move down"],
@@ -245,10 +272,12 @@ const moves = (list, i) =>
           if (list[i + d])
             change(() => ([list[i], list[i + d]] = [list[i + d], list[i]]));
         },
-        title,
+        `${title} ${name}`.trim(),
       ),
     )
-    .concat(btn("×", () => change(() => list.splice(i, 1)), "Remove"));
+    .concat(
+      btn("×", () => change(() => list.splice(i, 1)), `Remove ${name}`.trim()),
+    );
 const look = (s) => [
   field("Color", s, "color", "color"),
   field("Font", s, "font", "text", {
@@ -257,12 +286,12 @@ const look = (s) => [
   }),
 ];
 
-function bound(obj, key, placeholder, className = "", after = () => {}) {
+function bound(obj, key, placeholder, className = "", after = () => {}, label = placeholder) {
   const i = el("input", {
     value: obj[key],
     placeholder,
     className,
-    ariaLabel: placeholder,
+    ariaLabel: label,
   });
   i.oninput = () => {
     obj[key] =
@@ -287,10 +316,20 @@ function flagKeys() {
 
 function panel() {
   const g = S.general,
-    top = $("panel").scrollTop;
+    top = $("panel").scrollTop,
+    focused = document.activeElement,
+    focusLabel =
+      focused && $("panel").contains(focused)
+        ? focused.getAttribute("aria-label")
+        : null,
+    focusIndex = focusLabel
+      ? [...$("panel").querySelectorAll("[aria-label]")]
+          .filter((e) => e.getAttribute("aria-label") === focusLabel)
+          .indexOf(focused)
+      : -1;
   const zone = el(
     "select",
-    {},
+    { ariaLabel: "Timezone" },
     el("option", { value: "", textContent: "System" }),
     ...Intl.supportedValuesOf("timeZone").map((z) =>
       el("option", { value: z, textContent: z }),
@@ -303,7 +342,7 @@ function panel() {
   };
   const icon = el(
     "select",
-    {},
+    { ariaLabel: "Icon" },
     el("option", { value: "dark", textContent: "Dark" }),
     el("option", { value: "light", textContent: "Light" }),
   );
@@ -314,7 +353,7 @@ function panel() {
   };
   const title = el(
     "select",
-    {},
+    { ariaLabel: "Tab title" },
     el("option", { value: "New Tab", textContent: "New Tab" }),
     el("option", { value: "new tab", textContent: "new tab" }),
   );
@@ -329,6 +368,7 @@ function panel() {
   });
   const shortcut = el("input", {
     type: "text",
+    ariaLabel: "Panel shortcut",
     readOnly: true,
     value: formatShortcut(g.panelShortcut),
   });
@@ -342,6 +382,7 @@ function panel() {
     shortcutNote.textContent = "Click, then press the keys. Needs Ctrl or Alt.";
   };
   shortcut.onkeydown = (e) => {
+    if (e.key === "Tab") return;
     e.preventDefault();
     e.stopPropagation();
     if (e.key === "Escape") return shortcut.blur();
@@ -481,7 +522,7 @@ function panel() {
         bound(x, "name", "Group name", "", () => {
           headings[i].textContent = x.name;
         }),
-        ...moves(S.groups, i),
+        ...moves(S.groups, i, x.name || "group"),
       ),
     ),
     btn("Add group", () =>
@@ -495,11 +536,15 @@ function panel() {
         el(
           "div",
           { className: "row" },
-          bound(l, "name", "Name"),
-          bound(l, "key", "Key", "key", flagKeys),
-          ...moves(x.links, i),
+          bound(l, "name", "Name", "", () => {}, `Name for ${l.name || "link"}`),
+          bound(l, "key", "Key", "key", flagKeys, `Key for ${l.name || "link"}`),
+          ...moves(x.links, i, l.name || "link"),
         ),
-        el("div", { className: "row" }, bound(l, "url", "https://…")),
+        el(
+          "div",
+          { className: "row" },
+          bound(l, "url", "https://…", "", () => {}, `URL for ${l.name || "link"}`),
+        ),
       ]),
       btn(
         "Add link",
@@ -552,6 +597,10 @@ function panel() {
     .forEach((i) => (i.maxLength = 3));
   flagKeys();
   $("panel").scrollTop = top;
+  if (focusLabel)
+    [...$("panel").querySelectorAll("[aria-label]")]
+      .filter((e) => e.getAttribute("aria-label") === focusLabel)
+      [focusIndex]?.focus();
 }
 function toggle() {
   const open = $("panel").hidden;
@@ -559,6 +608,9 @@ function toggle() {
   $("panel").hidden = !open;
   document.body.classList.toggle("open", open);
   $("edit").hidden = open;
+  $("edit").setAttribute("aria-expanded", String(open));
+  if (open) $("panel").querySelector(".close")?.focus();
+  else $("edit").focus();
 }
 
 // shortcuts: wait only when another key starts the same way
@@ -611,7 +663,11 @@ addEventListener("keydown", (e) => {
 });
 
 (async () => {
-  S = clean((await browser.storage.local.get("settings")).settings);
+  try {
+    S = clean((await browser.storage.local.get("settings")).settings);
+  } catch {
+    S = clean(undefined);
+  }
   $("edit").onclick = toggle;
   draw();
   setInterval(tick, 1000);

@@ -1,6 +1,10 @@
 @font-face {
   font-family: JBM;
   src: url(assets/fonts/font.woff2);
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
 }
 html,
 body {
@@ -64,14 +68,14 @@ kbd {
   font:
     12px JBM,
     monospace;
-  opacity: 0.4;
+  opacity: 0.85;
   margin-left: 8px;
 }
 #edit {
   position: fixed;
   right: 24px;
   bottom: 18px;
-  opacity: 0.45;
+  opacity: 0.6;
 }
 button,
 input,
@@ -81,7 +85,7 @@ select {
     monospace;
   color: #e6e6e6;
   background: #1a1a1a;
-  border: 1px solid #333;
+  border: 1px solid #6b6b6b;
   padding: 4px 6px;
   min-width: 0;
 }
@@ -107,7 +111,7 @@ aside .close {
 aside {
   position: fixed;
   inset: 0 0 0 auto;
-  width: 360px;
+  width: min(360px, 100vw);
   box-sizing: border-box;
   overflow: auto;
   padding: 20px;
@@ -115,7 +119,6 @@ aside {
   color: #e6e6e6;
   font-size: 13px;
 }
-aside[hidden],
 [hidden] {
   display: none !important;
 }
@@ -157,4 +160,16 @@ small {
 }
 .credit a {
   color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #cfcfcf;
+  outline-offset: 1px;
+}
+@media (max-width: 720px) {
+  body.open main {
+    margin-right: 0;
+  }
 }
