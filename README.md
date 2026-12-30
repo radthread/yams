@@ -23,6 +23,8 @@ Some stuff it can do:
 
 Coming to Firefox Add-ons soon.
 
+You can also use the web version at [radwire.github.io/yams](https://radwire.github.io/yams/). It works in any browser and stores settings in local storage. Set it as your homepage, or point a new tab redirect extension at it if your browser lets you. Instant shortcuts only work in the Firefox extension.
+
 For now you have to load it manually:
 
 1. Clone the repo: `git clone https://github.com/radwire/yams.git`
@@ -32,7 +34,7 @@ For now you have to load it manually:
 
 Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that.
 
-To change things, click **edit** in the bottom right or press `Alt+,`.
+To change things, click **edit** in the bottom right or press `Alt+E`.
 
 <br>
 
