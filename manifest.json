@@ -13,6 +13,9 @@
   "permissions": ["storage"],
   "chrome_url_overrides": { "newtab": "index.html" },
   "chrome_settings_overrides": { "homepage": "index.html" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "yams@radwire",

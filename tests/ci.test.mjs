@@ -110,6 +110,10 @@ test("manifest has the required Firefox fields", () => {
   assert.match(manifest.description, /\S/);
   assert.deepEqual(manifest.permissions, ["storage"]);
   assert.equal(manifest.host_permissions, undefined);
+  assert.match(
+    manifest.content_security_policy.extension_pages,
+    /connect-src 'none'/,
+  );
   assert.equal(manifest.chrome_url_overrides.newtab, "index.html");
   assert.equal(manifest.chrome_settings_overrides.homepage, "index.html");
   assert.equal(manifest.browser_specific_settings.gecko.id, "yams@radwire");
