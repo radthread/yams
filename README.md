@@ -38,7 +38,7 @@ Temporary add-ons get removed when Firefox restarts, so you'll have to load it a
 
 To change things, click **edit** in the bottom right or press `Alt+,`.
 
-If you use the web version with `privacy.resistFingerprinting` enabled, Alt shortcuts will not register. See [this discussion](https://github.com/radwire/yams/discussions) for why, and use a Ctrl shortcut instead.
+If you use the web version with `privacy.resistFingerprinting` enabled, Alt shortcuts will not register. See [this discussion](https://github.com/radwire/yams/discussions/55) for why, and use a Ctrl shortcut instead.
 
 <br>
 
