@@ -8,14 +8,14 @@ YAMS (Yet Another Minimal Startpage) is a minimal startpage for Firefox. It repl
 
 Some stuff it can do:
 
-- 🕰 Clock with timezone, 12/24 hour, and date if you want it
-- 🔗 Link groups, add/remove/reorder them however you like
-- ⌨️ Shortcuts can be more than one key, like `gh`, and the settings panel has its own shortcut too
-- ⚡ Instant shortcuts can focus the page as soon as a new tab opens, so you can type a shortcut right away
-- 🎨 Change the colors, fonts, background, and the brand text or image
-- 💾 Export and import your settings as JSON
-- 🔒 Everything is stored locally in your browser
-- ⚡️ Just plain HTML, CSS, and JavaScript, no frameworks
+- Clock with timezone, 12/24 hour, and date if you want it
+- Link groups, add/remove/reorder them however you like
+- Shortcuts can be more than one key, like `gh`, and the settings panel has its own shortcut too
+- Instant shortcuts can focus the page as soon as a new tab opens, so you can type a shortcut right away
+- Change the colors, fonts, background, and the brand text or image
+- Export and import your settings as JSON
+- Everything is stored locally in your browser
+- Just plain HTML, CSS, and JavaScript, no frameworks
 
 <br>
 
