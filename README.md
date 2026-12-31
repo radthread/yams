@@ -14,8 +14,8 @@ Some stuff it can do:
 - Instant shortcuts can focus the page as soon as a new tab opens, so you can type a shortcut right away
 - Change the colors, fonts, background, and the brand text or image
 - Export and import your settings as JSON
-- Everything is stored locally in your browser
-- Just plain HTML, CSS, and JavaScript, no frameworks
+
+Nothing leaves your browser. Settings are kept in local storage, and that's the only permission it needs.
 
 <br>
 
