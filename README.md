@@ -2,7 +2,7 @@
 
 <h1 align="center">YAMS</h1>
 
-YAMS (Yet Another Minimal Startpage) is a minimal startpage for Firefox. It replaces your new tab and homepage with just a clock and your links, grouped however you want them. Each link can have a keyboard shortcut too, so `g` opens GitHub, `y` opens YouTube, and so on.
+YAMS (Yet Another Minimal Startpage) is a minimal startpage for Firefox and Chromium-based browsers. It replaces your new tab (and your homepage on Firefox) with just a clock and your links, grouped however you want them. Each link can have a keyboard shortcut too, so `g` opens GitHub, `y` opens YouTube, and so on.
 
 ![YAMS startpage](assets/previews/preview-01.png)
 
@@ -25,9 +25,9 @@ Coming to Firefox Add-ons soon.
 
 You can also use the web version at [radwire.github.io/yams](https://radwire.github.io/yams/). It works in any browser and stores settings in local storage. Set it as your homepage, or point a new tab extension at it, like [New Tab Override](https://addons.mozilla.org/firefox/addon/new-tab-override/) for Firefox or [New Tab Redirect](https://chromewebstore.google.com/detail/new-tab-redirect/gjhaadblnhgegfaegeekjlhaciebchfk) for Chrome.
 
-**Note:** Instant shortcuts currently only work in the Firefox extension, not in the web version.
+**Note:** Instant shortcuts currently only work in the extension, not in the web version.
 
-For now you have to load it manually:
+For now you have to load it manually. On Firefox:
 
 1. Clone the repo: `git clone https://github.com/radwire/yams.git`
 2. Open `about:debugging#/runtime/this-firefox` in Firefox
@@ -35,6 +35,16 @@ For now you have to load it manually:
 4. Open a new tab
 
 Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that.
+
+On a Chromium-based browser, load it unpacked instead:
+
+1. Clone the repo: `git clone https://github.com/radwire/yams.git`
+2. In the cloned folder, copy the Chromium manifest over the Firefox one: `cp manifest.chrome.json manifest.json`
+3. Open `chrome://extensions` and turn on **Developer mode**
+4. Click **Load unpacked** and pick the cloned folder
+5. Open a new tab
+
+That copy replaces the Firefox manifest in that clone, so use a second clone if you load YAMS in both browsers.
 
 To change things, click **edit** in the bottom right or press `Alt+,`.
 

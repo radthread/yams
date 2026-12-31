@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
 const manifest = JSON.parse(read("manifest.json"));
+const chromeManifest = JSON.parse(read("manifest.chrome.json"));
 const html = read("index.html");
 const css = read("style.css");
 const script = read("script.js");
@@ -123,9 +124,29 @@ test("manifest has the required Firefox fields", () => {
   );
 });
 
+test("chrome manifest matches the firefox one where it should", () => {
+  assert.equal(chromeManifest.manifest_version, 3);
+  assert.equal(chromeManifest.name, manifest.name);
+  assert.equal(chromeManifest.version, manifest.version);
+  assert.equal(chromeManifest.description, manifest.description);
+  assert.deepEqual(chromeManifest.permissions, ["storage"]);
+  assert.equal(chromeManifest.host_permissions, undefined);
+  assert.equal(
+    chromeManifest.content_security_policy.extension_pages,
+    manifest.content_security_policy.extension_pages,
+  );
+  assert.equal(chromeManifest.chrome_url_overrides.newtab, "index.html");
+  assert.equal(chromeManifest.chrome_settings_overrides, undefined);
+  assert.equal(chromeManifest.browser_specific_settings, undefined);
+  for (const icon of Object.values(chromeManifest.icons))
+    assert.match(icon, /\.png$/);
+});
+
 test("files referenced by the manifest, page, styles, and script exist", () => {
   const refs = new Set([
     ...Object.values(manifest.icons),
+    ...Object.values(chromeManifest.icons),
+    chromeManifest.chrome_url_overrides.newtab,
     manifest.chrome_url_overrides.newtab,
     manifest.chrome_settings_overrides.homepage,
     ...localRefs(htmlCode, /\b(?:href|src)=(?:\"([^\"]+)\"|'([^']+)'|([^\s>]+))/g),
