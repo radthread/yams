@@ -264,8 +264,8 @@ function field(label, obj, key, type = "text", extra = {}) {
   if (list) input.setAttribute("list", list);
   return el("label", {}, label, input);
 }
-const btn = (textContent, onclick, title = textContent) =>
-  el("button", { textContent, onclick, title, ariaLabel: title });
+const btn = (textContent, onclick, title = textContent, disabled = false) =>
+  el("button", { type: "button", textContent, onclick, title, ariaLabel: title, disabled });
 const change = (fn) => {
   fn();
   save();
@@ -284,11 +284,19 @@ const moves = (list, i, name) =>
             change(() => ([list[i], list[i + d]] = [list[i + d], list[i]]));
         },
         `${title} ${name}`.trim(),
+        !list[i + d],
       ),
     )
     .concat(
       btn("×", () => change(() => list.splice(i, 1)), `Remove ${name}`.trim()),
     );
+const relabelMoves = (buttons, name) => {
+  const titles = ["Move up", "Move down", "Remove"];
+  buttons.forEach((b, i) => {
+    b.title = `${titles[i]} ${name}`.trim();
+    b.setAttribute("aria-label", b.title);
+  });
+};
 const look = (s) => [
   field("Color", s, "color", "color"),
   field("Font", s, "font", "text", {
@@ -464,7 +472,7 @@ function panel() {
   $("panel").replaceChildren(
     el(
       "button",
-      { className: "close", onclick: toggle, title: "Close", ariaLabel: "Close" },
+      { type: "button", className: "close", onclick: toggle, title: "Close", ariaLabel: "Close" },
       "Close",
       ...(g.showKeys ? [" ", el("kbd", { textContent: "Esc" })] : []),
     ),
@@ -477,16 +485,16 @@ function panel() {
     ),
     el("h3", { textContent: "General" }),
     field("Show brand", g, "showBrand", "checkbox", { after: () => panel() }),
-    field("Brand text", g, "brandText"),
-    el(
-      "div",
-      { className: "row" },
-      btn("Choose image", () => image.click()),
-      btn("Remove image", () => change(() => (g.image = ""))),
-      image,
-    ),
     ...(g.showBrand
       ? [
+          field("Brand text", g, "brandText"),
+          el(
+            "div",
+            { className: "row" },
+            btn("Choose image", () => image.click()),
+            btn("Remove image", () => change(() => (g.image = "")), "Remove image", !g.image),
+            image,
+          ),
           field("Brand color", S.brandStyle, "color", "color"),
           field("Brand font", S.brandStyle, "font", "text", {
             list: "fonts",
@@ -530,16 +538,18 @@ function panel() {
       : []),
     el("h3", { textContent: "Groups" }),
     ...look(S.groupStyle),
-    ...S.groups.map((x, i) =>
-      el(
+    ...S.groups.map((x, i) => {
+      const buttons = moves(S.groups, i, x.name || "group");
+      return el(
         "div",
         { className: "row" },
         bound(x, "name", "Group name", "", () => {
           headings[i].textContent = x.name;
+          relabelMoves(buttons, x.name || "group");
         }),
-        ...moves(S.groups, i, x.name || "group"),
-      ),
-    ),
+        ...buttons,
+      );
+    }),
     btn("Add group", () =>
       change(() => S.groups.push({ name: "New group", links: [] })),
     ),
@@ -547,20 +557,22 @@ function panel() {
     ...look(S.linkStyle),
     ...S.groups.flatMap((x, i) => [
       headings[i],
-      ...x.links.flatMap((l, i) => [
-        el(
-          "div",
-          { className: "row" },
-          bound(l, "name", "Name", "", () => {}, `Name for ${l.name || "link"}`),
-          bound(l, "key", "Key", "key", flagKeys, `Key for ${l.name || "link"}`),
-          ...moves(x.links, i, l.name || "link"),
-        ),
-        el(
-          "div",
-          { className: "row" },
-          bound(l, "url", "https://…", "", () => {}, `URL for ${l.name || "link"}`),
-        ),
-      ]),
+      ...x.links.flatMap((l, i) => {
+        const buttons = moves(x.links, i, l.name || "link");
+        const keyInput = bound(l, "key", "Key", "key", flagKeys, `Key for ${l.name || "link"}`);
+        const urlInput = bound(l, "url", "https://…", "", () => {}, `URL for ${l.name || "link"}`);
+        const nameInput = bound(l, "name", "Name", "", () => {
+          const name = l.name || "link";
+          nameInput.setAttribute("aria-label", `Name for ${name}`);
+          keyInput.setAttribute("aria-label", `Key for ${name}`);
+          urlInput.setAttribute("aria-label", `URL for ${name}`);
+          relabelMoves(buttons, name);
+        }, `Name for ${l.name || "link"}`);
+        return [
+          el("div", { className: "row" }, nameInput, keyInput, ...buttons),
+          el("div", { className: "row" }, urlInput),
+        ];
+      }),
       btn(
         "Add link",
         () => change(() => x.links.push(L("", "", ""))),
