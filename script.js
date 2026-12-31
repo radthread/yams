@@ -412,8 +412,8 @@ function panel() {
       shortcut.classList.add("bad");
       shortcutNote.textContent = why;
     };
-    if (!/^[a-z0-9]$/.test(keyName(e)))
-      return reject("Use a letter or digit with Ctrl or Alt.");
+    if (!/^[a-z0-9,.\/;'[\]\\`=-]$/.test(keyName(e)))
+      return reject("Use a letter, digit, or punctuation key with Ctrl or Alt.");
     if (!e.ctrlKey && !e.altKey) {
       const key = keyName(e);
       const clash = S.groups

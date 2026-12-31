@@ -25,7 +25,7 @@ Coming to Firefox Add-ons soon.
 
 You can also use the web version at [radwire.github.io/yams](https://radwire.github.io/yams/). It works in any browser and stores settings in local storage. Set it as your homepage, or point a new tab extension at it, like [New Tab Override](https://addons.mozilla.org/firefox/addon/new-tab-override/) for Firefox or [New Tab Redirect](https://chromewebstore.google.com/detail/new-tab-redirect/gjhaadblnhgegfaegeekjlhaciebchfk) for Chrome.
 
-**Note:** Instant shortcuts only work in the Firefox extension.
+**Note:** Instant shortcuts currently only work in the Firefox extension, not in the web version.
 
 For now you have to load it manually:
 
@@ -37,6 +37,8 @@ For now you have to load it manually:
 Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that.
 
 To change things, click **edit** in the bottom right or press `Alt+,`.
+
+If you use the web version with `privacy.resistFingerprinting` enabled, Alt shortcuts will not register. See [this discussion](https://github.com/radwire/yams/discussions) for why, and use a Ctrl shortcut instead.
 
 <br>
 
