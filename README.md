@@ -27,7 +27,7 @@ You can also use the web version at [radwire.github.io/yams](https://radwire.git
 
 **Note:** Instant shortcuts currently only work in the extension, not in the web version.
 
-For now you have to load it manually.
+For now you have to load it manually:
 
 ### Firefox-based
 
