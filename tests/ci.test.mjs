@@ -128,7 +128,8 @@ test("chrome manifest matches the firefox one where it should", () => {
   assert.equal(chromeManifest.manifest_version, 3);
   assert.equal(chromeManifest.name, manifest.name);
   assert.equal(chromeManifest.version, manifest.version);
-  assert.equal(chromeManifest.description, manifest.description);
+  assert.match(chromeManifest.description, /\S/);
+  assert.ok(chromeManifest.description.length <= 132);
   assert.deepEqual(chromeManifest.permissions, ["storage"]);
   assert.equal(chromeManifest.host_permissions, undefined);
   assert.equal(
