@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "YAMS (Yet Another Minimal Startpage)",
   "version": "1.1",
-  "description": "A quiet start page with a clock, your links and keyboard shortcuts.",
+  "description": "A minimal startpage with a clock, your links, and a keyboard shortcut for every link.",
   "icons": {
     "16": "assets/icons/icon-16.png",
     "32": "assets/icons/icon-32.png",
