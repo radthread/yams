@@ -27,7 +27,9 @@ You can also use the web version at [radwire.github.io/yams](https://radwire.git
 
 **Note:** Instant shortcuts currently only work in the extension, not in the web version.
 
-For now you have to load it manually. On Firefox:
+For now you have to load it manually.
+
+### Firefox-based
 
 1. Clone the repo: `git clone https://github.com/radwire/yams.git`
 2. Open `about:debugging#/runtime/this-firefox` in Firefox
@@ -36,7 +38,9 @@ For now you have to load it manually. On Firefox:
 
 Temporary add-ons get removed when Firefox restarts, so you'll have to load it again after that.
 
-On a Chromium-based browser, load it unpacked instead:
+### Chromium-based
+
+Load it unpacked:
 
 1. Clone the repo: `git clone https://github.com/radwire/yams.git`
 2. In the cloned folder, copy the Chromium manifest over the Firefox one: `cp manifest.chrome.json manifest.json`
