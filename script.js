@@ -642,6 +642,11 @@ function toggle() {
   if (open) $("panel").querySelector(".close")?.focus();
   else $("edit").focus();
 }
+// clicking anywhere outside the panel closes it
+addEventListener("pointerdown", (e) => {
+  if (e.button === 0 && !$("panel").hidden && !$("panel").contains(e.target))
+    toggle();
+});
 
 // shortcuts: wait only when another key starts the same way
 let typed = "",
@@ -660,9 +665,13 @@ addEventListener("keydown", (e) => {
     if (!$("panel").hidden) toggle();
     return reset();
   }
+  // link shortcuts work with the panel open too, just not while typing in a field
+  const typing = e.target.closest?.(
+    "input:not([type=checkbox]):not([type=color]), select, textarea, [contenteditable]",
+  );
   if (
     !S ||
-    !$("panel").hidden ||
+    typing ||
     e.ctrlKey ||
     e.altKey ||
     e.metaKey ||
