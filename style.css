@@ -139,7 +139,7 @@ label {
   gap: 8px;
   margin: 6px 0;
 }
-label input:not([type="checkbox"]):not([type="color"]),
+label input:not([type="checkbox"]),
 label select {
   width: 190px;
 }
