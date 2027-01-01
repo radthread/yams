@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YAMS (Yet Another Minimal Startpage)",
+  "version": "1.1",
+  "description": "Yet another minimal startpage, except this one measures success in how fast you leave it. Clock, grouped links, keyboard shortcuts.",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "96": "assets/icons/icon-96.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'"
+  }
+}

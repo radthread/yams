@@ -51,6 +51,9 @@ const el = (tag, props = {}, ...kids) => {
   return e;
 };
 let S;
+// Firefox calls the extension API browser, Chromium calls it chrome.
+// On the web version neither has storage or tabs, so checks use ?. below.
+const ext = globalThis.browser ?? globalThis.chrome;
 
 const parseShortcut = (value) => {
   if (typeof value !== "string") return null;
@@ -223,10 +226,10 @@ function draw() {
 }
 // extension storage when available, localStorage on the web version
 const store =
-  typeof browser !== "undefined" && browser.storage?.local
+  ext?.storage?.local
     ? {
-        get: async () => (await browser.storage.local.get("settings")).settings,
-        set: (v) => browser.storage.local.set({ settings: v }),
+        get: async () => (await ext.storage.local.get("settings")).settings,
+        set: (v) => ext.storage.local.set({ settings: v }),
       }
     : {
         get: async () => JSON.parse(localStorage.getItem("settings")),
@@ -506,7 +509,7 @@ function panel() {
     el("label", {}, "Icon", icon),
     el("label", {}, "Tab title", title),
     el("h3", { textContent: "Shortcuts" }),
-    ...(typeof browser !== "undefined" && browser.tabs
+    ...(ext?.tabs
       ? [
           field("Instant shortcuts", g, "instant", "checkbox"),
           el("small", {
@@ -699,17 +702,17 @@ addEventListener("keydown", (e) => {
   draw();
   setInterval(tick, 1000);
   // instant shortcuts: reopen the tab so the page, not the address bar, has focus
-  if (S.general.instant && !location.search) {
+  if (S.general.instant && ext?.tabs && !location.search) {
     try {
-      const tab = await browser.tabs.getCurrent();
-      await browser.tabs.create({
-        url: browser.runtime.getURL("index.html?focus"),
+      const tab = await ext.tabs.getCurrent();
+      await ext.tabs.create({
+        url: ext.runtime.getURL("index.html?focus"),
         index: tab.index,
         windowId: tab.windowId,
         active: true,
         openerTabId: tab.id,
       });
-      await browser.tabs.remove(tab.id);
+      await ext.tabs.remove(tab.id);
     } catch {
       // reopening failed, keep this tab usable
     }

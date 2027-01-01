@@ -45,6 +45,10 @@ jobs:
         run: |
           npx web-ext lint --source-dir dist --warnings-as-errors
           cd dist && zip -r "../yams-${GITHUB_REF_NAME#v}-firefox.zip" . && cd ..
+      - name: Build the Chromium zip
+        run: |
+          cp manifest.chrome.json dist/manifest.json
+          cd dist && zip -r "../yams-${GITHUB_REF_NAME#v}-chrome.zip" . && cd ..
       - name: Build the full zip
         run: |
           zip -r "yams-${GITHUB_REF_NAME#v}.zip" . -x ".git/*" ".github/*" "dist/*" "node_modules/*" "yams-*.zip"
